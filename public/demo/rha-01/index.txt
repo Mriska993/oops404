@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+2:"/demo/rha-01/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/demo/rha-01/_next/static/chunks/1x_sr9vn6-ux3.js"
+7:"/demo/rha-01/_next/static/chunks/081a5jht5q6qv.js"
+8:"/demo/rha-01/_next/static/chunks/3s91m3ux6_nop.js"
+9:I[15,["$2","$6","$7","$8"],"Experience"]
+a:I[84834,["$2","$6","$7","$8"],"Nav"]
+b:I[77258,["$2","$6","$7","$8"],"Hero"]
+c:I[69238,["$2","$6","$7","$8"],"Showcase"]
+d:I[22694,["$2","$6","$7","$8"],"Engineering"]
+e:I[11168,["$2","$6","$7","$8"],"Aero"]
+f:I[95659,["$2","$6","$7","$8"],"Materials"]
+10:I[11194,["$2","$6","$7","$8"],"Interior"]
+11:I[9486,["$2","$6","$7","$8"],"Configurator"]
+12:I[85651,["$2","$6","$7","$8"],"InquirySection"]
+13:I[13642,["$2","$6","$7","$8"],"Footer"]
+14:I[58202,["$2","$6","$7","$8"],"IntroOverlay"]
+15:I[85651,["$2","$6","$7","$8"],"InquiryModal"]
+16:I[97367,["$2"],"OutletBoundary"]
+17:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$2"],"$19"]
+1c:"MetadataBoundary"
+1d:I[97367,["$2"],"$1c"]
+1f:I[68027,["$2"],"default",1]
+:HL["/demo/rha-01/_next/static/chunks/22hf9ugtwacd2.css","style"]
+:HL["/demo/rha-01/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/rha-01/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/rha-01/_next/static/media/d3f2a531bad36b64-s.p.1a1v4mf6w6u9x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L9",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","$La",null,{}],["$","main",null,{"id":"main","children":[["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}],["$","$L10",null,{}],["$","$L11",null,{}],["$","$L12",null,{}]]}],["$","$L13",null,{}],["$","$L14",null,{}],["$","$L15",null,{}]]}],[["$","script","script-0",{"src":"/demo/rha-01/_next/static/chunks/1x_sr9vn6-ux3.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/demo/rha-01/_next/static/chunks/081a5jht5q6qv.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/demo/rha-01/_next/static/chunks/3s91m3ux6_nop.js","async":true,"nonce":"$undefined"}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demo/rha-01/_next/static/chunks/22hf9ugtwacd2.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/demo/rha-01/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"P1l8RW_variable tUSYfq_variable nw7kYW_variable","children":["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":"$L1b"}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":"$L1e"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1f",[["$","link","0",{"rel":"stylesheet","href":"/demo/rha-01/_next/static/chunks/22hf9ugtwacd2.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"XSDVyTm0gZIHX-DdmLw8Y"}
+1b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#08090B"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+18:null
+1e:[["$","title","0",{"children":"RHA / 01 — Beyond Velocity"}],["$","meta","1",{"name":"description","content":"RHA / 01 is a fictional, fully electric hypercar concept presented as an immersive real-time 3D experience. A digital experience by OOPS404."}],["$","meta","2",{"name":"application-name","content":"RHA / 01"}],["$","link","3",{"rel":"author","href":"https://oops404.ro"}],["$","meta","4",{"name":"author","content":"OOPS404"}],["$","meta","5",{"name":"robots","content":"index, follow"}],["$","meta","6",{"property":"og:title","content":"RHA / 01 — Beyond Velocity"}],["$","meta","7",{"property":"og:description","content":"A fictional electric hypercar concept. A digital experience by OOPS404."}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"RHA / 01 — Beyond Velocity"}],["$","meta","11",{"name":"twitter:description","content":"A fictional electric hypercar concept. A digital experience by OOPS404."}],["$","link","12",{"rel":"icon","href":"/demo/rha-01/icon.svg?icon.36wmyyv13nhx4.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","13",{}]]
