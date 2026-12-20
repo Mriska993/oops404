@@ -55,18 +55,7 @@ export const SiteFrame: React.FC<{ project: Project }> = ({ project }) => {
       className={`frame ${ruleaza ? 'is-playing' : ''}`}
       style={{ ['--shot-tint' as string]: project.color }}
     >
-      {/* bara de browser */}
-      <div className="frame__bar">
-        <span className="frame__dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-
-        <span className="frame__url">{host}</span>
-
-        <span className={`frame__status ${live ? 'is-live' : ''}`}>{live ? 'Live' : 'În lucru'}</span>
-      </div>
+      <FrameBar host={host} status={live ? 'Live' : 'În lucru'} />
 
       {/* fereastra propriu-zisă */}
       <div className="frame__screen">
@@ -90,3 +79,15 @@ export const SiteFrame: React.FC<{ project: Project }> = ({ project }) => {
     </div>
   );
 };
+
+export const FrameBar: React.FC<{ host: string; status: 'Live' | 'În lucru' | 'Demo' }> = ({ host, status }) => (
+  <div className="frame__bar">
+    <span className="frame__dots" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+    </span>
+    <span className="frame__url">{host}</span>
+    <span className={`frame__status ${status === 'Live' ? 'is-live' : ''}`}>{status}</span>
+  </div>
+);

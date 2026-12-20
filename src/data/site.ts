@@ -31,6 +31,7 @@ export const NAV_LINKS = [
   // Caile sunt absolute (/#work, nu #work): din /blog sau /termeni, un hash simplu
   // n-ar duce nicaieri. ScrollManager din App.tsx face derularea dupa schimbarea rutei.
   { label: `Work [0${PROJECTS_DATA.length}]`, href: '/#work', id: 'work' },
+  { label: 'Demo', href: '/#demo', id: 'demo' },
   { label: 'Ce facem', href: '/#services', id: 'services' },
   { label: 'Proces', href: '/#process', id: 'process' },
   { label: 'Duo', href: '/#duo', id: 'duo' },

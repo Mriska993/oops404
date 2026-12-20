@@ -27,7 +27,7 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
         </Link>
 
         {/* nav */}
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden shrink-0 items-center gap-5 lg:flex xl:gap-8">
           {NAV_LINKS.map((l) => (
             <Link
               key={l.id}
@@ -47,7 +47,7 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
         </nav>
 
         {/* status */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex lg:hidden xl:flex">
           <span className="size-1.5 rounded-full bg-signal" />
           <span className="meta">{SITE.availability}</span>
         </div>
@@ -78,7 +78,7 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
           inchis in cei 85px ai header-ului si nu se vedea deloc. */}
       {open && createPortal(
         <div
-          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-bg lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto overscroll-contain bg-bg lg:hidden"
           style={{ top: headerH }}
         >
           <div className="shell py-8">

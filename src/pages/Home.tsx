@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 import { Hero } from '../components/Hero';
+import { Demo } from '../components/Demo';
 import { Work } from '../components/Work';
 import { Services } from '../components/Services';
 import { Process } from '../components/Process';
@@ -20,6 +21,7 @@ export const Home: React.FC = () => {
     <>
       <Hero />
       <Work onOpenProject={setSelected} />
+      <Demo />
       <Services />
       <Process />
       <Duo />
