@@ -189,7 +189,8 @@ export const CurvedGallery: React.FC<{
         st.setPointerCapture(e.pointerId);
         st.classList.add('is-dragging');
       }
-      const d = dx * gradePePx();
+      // peretele urmează degetul: tras spre dreapta, fețele se duc spre dreapta
+      const d = -dx * gradePePx();
       spin += d;
       vel = vel * 0.4 + d * 0.6;
       trezeste();
@@ -213,7 +214,7 @@ export const CurvedGallery: React.FC<{
     const rotita = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      spin -= e.deltaX * gradePePx() * 0.6;
+      spin += e.deltaX * gradePePx() * 0.6;
       vel = 0;
       tinta = null;
       pauza = performance.now() + 3500;
@@ -298,10 +299,10 @@ export const CurvedGallery: React.FC<{
   const tasta = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      motor.current?.pas(1);
+      motor.current?.pas(-1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      motor.current?.pas(-1);
+      motor.current?.pas(1);
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       onOpenProject(curent);
