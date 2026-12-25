@@ -73,9 +73,9 @@ export const PROJECTS_DATA: Project[] = [
     // Runiga = titluri mari, Plus Jakarta Sans = text + etichete, Fraunces italic = accente.
     fontPairing: 'Runiga / Plus Jakarta Sans / Fraunces',
     liveUrl: 'https://anamariabadea.com',
-    image: '/work/ana-maria-badea.webp',
-    cover: '/work/covers/badea.webp',
-    shot: '/work/shots/badea.webp',
+    image: '/work/ana-maria-badea-v2.webp',
+    cover: '/work/covers/badea-v2.webp',
+    shot: '/work/shots/badea-v2.webp',
     status: 'live',
     color: '#DD2116',
     paletteSwatches: ['#DD2116', '#FF6050', '#E9EDF2', '#12161A', '#0B0E12'],
