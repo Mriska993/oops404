@@ -37,6 +37,19 @@ export const PROJECTS_DATA: Project[] = [
     status: 'live',
     color: '#E10600',
     paletteSwatches: ['#E10600', '#C8A24A', '#12A594', '#090909', '#F6F6F6'],
+    en: {
+      categoryLabel: 'Creative OS / SaaS',
+      description:
+        'A workspace for creatives: you start from an idea and end up with a brand, a site and a campaign without leaving the app. It has projects, a brand kit, AI tools for content and a library of templates.',
+      fullStory:
+        'Our own product, already launched. A presentation landing page in front, the actual app behind it: recent projects, a brand kit that derives itself from the project identity, AI tools for text and visuals, templates, analytics and export to SVG, PNG and PDF.',
+      features: [
+        'Recent projects and their status at a glance',
+        'A brand kit generated from the project identity',
+        'AI tools that write and draw content',
+        'Ready-to-use templates and SVG / PNG / PDF export',
+      ],
+    },
   },
   {
     id: 'ana-maria-badea',
@@ -67,6 +80,19 @@ export const PROJECTS_DATA: Project[] = [
     status: 'live',
     color: '#FF6050',
     paletteSwatches: ['#FF6050', '#E9EDF2', '#12161A', '#0B0E12', '#A0A8B2'],
+    en: {
+      categoryLabel: 'Personal portfolio',
+      description:
+        'The portfolio of Ana-Maria, a designer working where 3D and architectural visualisation meet graphic design and branding.',
+      fullStory:
+        'We built it around her work: big headlines with a poster serif and outline variants, plenty of contrast on a dark background and a coral that leads the eye where it should go. It has four parts: about, services, work and a direct contact button.',
+      features: [
+        'Magazine-style typography, with a big serif and an outline variant',
+        'A gallery of 3D renders and architectural visualisations',
+        'About, Services and Work, nothing more',
+        'An availability badge and direct contact',
+      ],
+    },
   },
   {
     id: 'omnichat',
@@ -99,6 +125,20 @@ export const PROJECTS_DATA: Project[] = [
     status: 'live',
     color: '#FF6B2B',
     paletteSwatches: ['#FF6B2B', '#FF8A3D', '#01B39B', '#0E0F13', '#F3F0EA'],
+    en: {
+      categoryLabel: 'SaaS / AI sales assistant',
+      tagline: 'The AI assistant that answers your customers automatically, 24/7.',
+      description:
+        'An AI assistant that replies to customers on your site, WhatsApp and Facebook, day and night, without hiring anyone. You can be up and running in 15 minutes.',
+      fullStory:
+        'Our own product, built from scratch: a landing page that sells and the app behind it. It gathers conversations from three channels in one place, replies on its own, has a live demo and a pilot programme with limited seats. We designed it for entrepreneurs in Romania.',
+      features: [
+        'Site, WhatsApp and Facebook in one inbox',
+        'Answers on its own, including at 3 a.m.',
+        'Ready to use in 15 minutes',
+        'Live demo and a pilot programme for the first customers',
+      ],
+    },
   },
   {
     id: 'depozio',
@@ -130,6 +170,20 @@ export const PROJECTS_DATA: Project[] = [
     status: 'live',
     color: '#0F766E',
     paletteSwatches: ['#0F766E', '#E0F1ED', '#0F3D3A', '#F7FAF9', '#5EEAD4'],
+    en: {
+      categoryLabel: 'SaaS / WMS for eCommerce',
+      tagline: 'WMS software for eCommerce. Your warehouse, fully under control.',
+      description:
+        'You receive orders, pick them with a scanner without mistakes, the Sameday and GLS labels generate themselves and you always know what is in stock. All from a single platform.',
+      fullStory:
+        'Our own product, a WMS for online stores in Romania. Every order goes through clear states (new, picking, packed, shipped), picking is done with a scanner, labels go out automatically to Sameday or GLS, and stock updates instantly.',
+      features: [
+        'Orders panel with states: new, picking, packed, shipped',
+        'Scanner picking, no mixed-up products',
+        'Automatic label generation for Sameday and GLS',
+        'Stock up to date, in real time',
+      ],
+    },
   },
   {
     id: '3bobite',
@@ -164,6 +218,20 @@ export const PROJECTS_DATA: Project[] = [
     // Culorile site-ului live: bleumarin la text, coral din logo, mov și galben din stickere.
     color: '#7A46E4',
     paletteSwatches: ['#152238', '#FAF7FE', '#FF5A4E', '#7A46E4', '#FFD13B'],
+    en: {
+      categoryLabel: 'Health record for pets',
+      tagline: 'Because they cannot speak, but they love us unconditionally.',
+      description:
+        'The health record of your dog or cat, on your phone: vaccines, deworming, weight, documents and an emergency page any vet can open by scanning a QR code. Free, ad-free, in Romanian.',
+      fullStory:
+        'Our own project, now in beta. Vaccines and deworming have an expiry date and you get an email two weeks before. Weight appears in a chart. Test results, prescriptions and discharge papers are kept as photos or PDFs. The emergency page sits on the collar under a QR code: it opens without an account or an app and shows what a vet needs to know in the first 30 seconds (microchip, blood type, allergies, ongoing treatment). It is designed for clinics and blood donors too.',
+      features: [
+        'Vaccines and deworming with expiry dates and email reminders',
+        'Weight in a chart, with every weigh-in',
+        'Documents as photos or PDFs: tests, prescriptions, discharge papers',
+        'A QR emergency page, no account or app needed, with an offline copy',
+      ],
+    },
   },
   {
     id: 'notata',
@@ -196,5 +264,19 @@ export const PROJECTS_DATA: Project[] = [
     status: 'live',
     color: '#D62828',
     paletteSwatches: ['#D62828', '#8B1E1E', '#1E1E1E', '#FAF7F2', '#5C544C'],
+    en: {
+      categoryLabel: 'SaaS / Table ordering for HoReCa',
+      tagline: 'A good meal starts with a “be right there”.',
+      description:
+        'notata puts the table, the customer, the waiter and the kitchen on the same thread. The customer scans the QR code on the table and orders from the browser, installing nothing, and the order appears right on the kitchen screen.',
+      fullStory:
+        'Our own product: QR table ordering for restaurants, pizzerias and terraces in Romania. An order goes through three synced screens (the customer’s phone, the kitchen screen and the waiter’s table map), plus an admin panel with a photo menu, tables and reports. It does not connect to the cash register and you do not buy anything: payment and the receipt stay with the waiter. Venues in the pilot programme join for free, and we set up the menu and the QR codes.',
+      features: [
+        'Digital menu with photos, options, allergens and preferences (“no onions”)',
+        'Ordering from the table by QR code, right in the browser, no app',
+        'Live kitchen screen: to prepare / in progress / ready, with ticket time',
+        'Table map for the waiter and a panel with orders, sales and open tables',
+      ],
+    },
   },
 ];

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Project } from '../../types';
+import { useT } from '../../lib/lang';
 
 /*
   Peretele curb.
@@ -41,6 +42,7 @@ export const CurvedGallery: React.FC<{
   projects: Project[];
   onOpenProject: (p: Project) => void;
 }> = ({ projects, onOpenProject }) => {
+  const t = useT();
   const P = projects.length;
   const scena = useRef<HTMLDivElement>(null);
   const inel = useRef<HTMLDivElement>(null);
@@ -314,7 +316,10 @@ export const CurvedGallery: React.FC<{
         tabIndex={0}
         role="group"
         aria-roledescription="galerie 3D"
-        aria-label={`Galerie de proiecte. Acum în față: ${curent.title}. Săgețile stânga și dreapta o rotesc, Enter deschide proiectul.`}
+        aria-label={t(
+          `Galerie de proiecte. Acum în față: ${curent.title}. Săgețile stânga și dreapta o rotesc, Enter deschide proiectul.`,
+          `Project gallery. Now in front: ${curent.title}. Left and right arrows rotate it, Enter opens the project.`
+        )}
         data-cursor="TRAGE"
         onKeyDown={tasta}
       >
@@ -340,7 +345,7 @@ export const CurvedGallery: React.FC<{
                   style={{ '--b': `${(r - 1) * UNGHI_RAND}deg`, '--d': pl.delay } as React.CSSProperties}
                   onClick={() => onOpenProject(pl.project)}
                   data-cursor="DESCHIDE"
-                  aria-label={`Studiul de caz ${pl.project.title}`}
+                  aria-label={t(`Studiul de caz ${pl.project.title}`, `Case study ${pl.project.title}`)}
                 >
                   {pl.project.shot && (
                     <img
@@ -365,7 +370,7 @@ export const CurvedGallery: React.FC<{
         <div className="cg__vignette" aria-hidden="true" />
 
         <div className="cg__hud" aria-hidden="true">
-          <span className="meta">Trage ca să te uiți în jur ↔</span>
+          <span className="meta">{t('Trage ca să te uiți în jur', 'Drag to look around')} ↔</span>
           <span className="meta">
             <span className="gilt">{String(indexCurent + 1).padStart(2, '0')}</span> / {String(P).padStart(2, '0')}
           </span>
@@ -378,7 +383,7 @@ export const CurvedGallery: React.FC<{
             <p className="meta">
               <span className="gilt">{String(indexCurent + 1).padStart(2, '0')}</span> &nbsp;/&nbsp;{' '}
               {curent.categoryLabel}
-              {curent.status === 'in_progress' && ' · în lucru'}
+              {curent.status === 'in_progress' && t(' · în lucru', ' · in progress')}
             </p>
             <h3 className="display mt-3 text-[clamp(1.64rem,4.8vw,2.96rem)] text-white">{curent.title}</h3>
             <p className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-muted">{curent.description}</p>
@@ -386,7 +391,7 @@ export const CurvedGallery: React.FC<{
 
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">
             <button type="button" onClick={() => onOpenProject(curent)} className="btn btn--solid">
-              Povestea proiectului
+              {t('Povestea proiectului', 'The project story')}
             </button>
             {curent.liveUrl && (
               <a href={curent.liveUrl} target="_blank" rel="noreferrer" className="btn" data-cursor="DESCHIDE ↗">
@@ -396,7 +401,7 @@ export const CurvedGallery: React.FC<{
           </div>
         </div>
 
-        <ol className="cg__index" aria-label="Toate proiectele">
+        <ol className="cg__index" aria-label={t('Toate proiectele', 'All projects')}>
           {projects.map((p, i) => (
             <li key={p.id}>
               <button

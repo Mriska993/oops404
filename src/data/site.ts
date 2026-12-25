@@ -9,7 +9,8 @@ export const SITE = {
   slogan: 'No clue, but somehow it works.',
   tagline: 'Web & App Development',
   volume: 'Volumul 2026',
-  availability: 'Liberi pentru 2 proiecte',
+  /** Câte proiecte noi mai putem lua. Singura sursă: header, footer și restul o folosesc. */
+  slots: 2,
 
   // redirecționată către căsuțele celor doi
   email: 'contact@oops404.ro',
@@ -27,15 +28,28 @@ export const SITE = {
 export const whatsappLink = (msg = 'Salut Oops404! As vrea sa vorbim despre un proiect.') =>
   `https://wa.me/${SITE.phones[0].wa}?text=${encodeURIComponent(msg)}`;
 
-export const NAV_LINKS = [
+type NavLink = { label: string; en: string; href: string; id: string };
+
+/**
+ * Meniul de sus: doar ce contează la prima vizită. Procesul și bugetul rămân pe pagină
+ * (și în subsol), nu în bară.
+ */
+export const NAV_LINKS: NavLink[] = [
   // Caile sunt absolute (/#work, nu #work): din /blog sau /termeni, un hash simplu
   // n-ar duce nicaieri. ScrollManager din App.tsx face derularea dupa schimbarea rutei.
-  { label: `Work [0${PROJECTS_DATA.length}]`, href: '/#work', id: 'work' },
-  { label: 'Demo', href: '/#demo', id: 'demo' },
-  { label: 'Ce facem', href: '/#services', id: 'services' },
-  { label: 'Proces', href: '/#process', id: 'process' },
-  { label: 'Duo', href: '/#duo', id: 'duo' },
-  { label: 'Buget', href: '/#budget', id: 'budget' },
-  { label: 'Blog', href: '/blog', id: 'blog' },
-  { label: 'Contact', href: '/#contact', id: 'contact' },
+  { label: `Work [0${PROJECTS_DATA.length}]`, en: `Work [0${PROJECTS_DATA.length}]`, href: '/#work', id: 'work' },
+  { label: 'Lab', en: 'Lab', href: '/#demo', id: 'demo' },
+  { label: 'Servicii', en: 'Services', href: '/#services', id: 'services' },
+  { label: 'Duo', en: 'Duo', href: '/#duo', id: 'duo' },
+  { label: 'Blog', en: 'Blog', href: '/blog', id: 'blog' },
+  { label: 'Contact', en: 'Contact', href: '/#contact', id: 'contact' },
+];
+
+/** Subsolul păstrează și restul secțiunilor. */
+export const FOOTER_LINKS: NavLink[] = [
+  ...NAV_LINKS.slice(0, 3),
+  { label: 'Proces', en: 'Process', href: '/#process', id: 'process' },
+  NAV_LINKS[3],
+  { label: 'Buget', en: 'Budget', href: '/#budget', id: 'budget' },
+  ...NAV_LINKS.slice(4),
 ];

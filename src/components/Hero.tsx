@@ -1,14 +1,17 @@
 import React from 'react';
 import { SITE } from '../data/site';
 import { TEAM_MEMBERS } from '../data/portfolioData';
+import { useT } from '../lib/lang';
 
-export const Hero: React.FC = () => (
+export const Hero: React.FC = () => {
+  const t = useT();
+  return (
   <section id="top" className="pb-16 pt-14 sm:pt-20">
     <div className="shell">
       {/* meta row */}
       <div className="reveal mb-7 flex flex-wrap justify-between gap-3">
         <span className="meta">{SITE.tagline}</span>
-        <span className="meta">{SITE.volume}</span>
+        <span className="meta">{t(SITE.volume, 'Volume 2026')}</span>
       </div>
 
       {/* titlu */}
@@ -20,19 +23,23 @@ export const Hero: React.FC = () => (
       <div className="reveal rule-gilt mb-12 grid gap-8 pt-7 md:grid-cols-[1.4fr_1fr]">
         <div>
           <p className="max-w-2xl text-[0.98rem] leading-relaxed text-muted">
-            Internetul e plin de site-uri făcute pe aceleași teme, cu aceleași idei reciclate. Noi nu mai
-            adăugăm unul. Ne interesează ce iese când creativitatea și tehnologia nu mai respectă
-            regulile, iar de obicei, cumva, merge.{' '}
+            {t(
+              'Internetul e plin de site-uri făcute pe aceleași teme, cu aceleași idei reciclate. Noi nu mai adăugăm unul. Ne interesează ce iese când creativitatea și tehnologia nu mai respectă regulile, iar de obicei, cumva, merge.',
+              'The internet is full of sites built on the same themes, with the same recycled ideas. We are not adding another one. We care about what happens when creativity and technology stop following the rules, and usually, somehow, it works.'
+            )}{' '}
             <span className="text-white">
-              Ana-Maria desenează, George strică și repară, amândoi scriem codul.
+              {t(
+                'Ana-Maria desenează, George strică și repară, amândoi scriem codul.',
+                'Ana-Maria designs, George breaks and fixes, and we both write the code.'
+              )}
             </span>
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#work" className="btn btn--ember">
-              Explorează proiectele
+              {t('Explorează proiectele', 'Explore our work')}
             </a>
             <a href="#contact" className="btn">
-              Hai să discutăm
+              {t('Hai să discutăm', "Let's talk")}
             </a>
           </div>
         </div>
@@ -53,7 +60,7 @@ export const Hero: React.FC = () => (
           src="/work/duo.webp"
           srcSet="/work/duo-1000.webp 1000w, /work/duo.webp 2000w"
           sizes="(min-width: 1400px) 1288px, 92vw"
-          alt="Ana-Maria și George, cei doi fondatori Oops404"
+          alt={t('Ana-Maria și George, cei doi fondatori Oops404', 'Ana-Maria and George, the two founders of Oops404')}
           width={2000}
           height={1334}
           fetchPriority="high"
@@ -65,12 +72,13 @@ export const Hero: React.FC = () => (
       {/* legenda de sub imagine, ca într-o revistă */}
       <div className="reveal mt-4 flex flex-wrap items-baseline justify-between gap-3 border-t border-line-soft pt-4">
         <span className="meta">
-          {TEAM_MEMBERS.map((m) => m.name).join(' & ')} · {SITE.location}
+          {TEAM_MEMBERS.map((m) => m.name).join(' & ')} · {t(SITE.location, 'Romania · remote-first')}
         </span>
         <a href="#duo" className="link-draw text-[0.78rem] font-bold uppercase tracking-wider2">
-          Fă cunoștință cu noi ↓
+          {t('Fă cunoștință cu noi', 'Meet us')} ↓
         </a>
       </div>
     </div>
   </section>
 );
+};

@@ -19,6 +19,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
     coffeePerDay: '', // TODO
     quote: 'Codul îl face să funcționeze. Detaliile îl fac imposibil de uitat.',
+    en: {
+      role: 'Full-stack · Design',
+      bio: 'Writes code everywhere, but design is her territory: identity, typography, layout and all the small details that make a site memorable. She came from 3D renders and architecture, and it shows: for her, a screen is a room you should enjoy being in.',
+      quote: 'Code makes it work. Details make it impossible to forget.',
+    },
     avatarText: '01',
     avatarColor: '#E8503A',
     socials: {
@@ -38,6 +43,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
     },
     coffeePerDay: '', // TODO
     quote: 'Cel mai bun bug e cel care n-a ajuns niciodată în producție.',
+    en: {
+      role: 'Full-stack · Debugging',
+      bio: 'Writes code everywhere, but his pleasure is breaking things before you do: architecture, databases, servers and that one bug nobody can reproduce. Except him, of course.',
+      quote: 'The best bug is the one that never reached production.',
+    },
     avatarText: '02',
     avatarColor: '#12A05C',
     socials: {

@@ -59,7 +59,9 @@ export const Scramble: React.FC<{ text: string; className?: string }> = ({ text,
   }, [text]);
 
   return (
-    <span ref={ref} className={`scramble ${className ?? ''}`}>
+    // key: la schimbarea textului (ex.: RO → EN) elementul se recreează; altfel textContent-ul
+    // scris de efect ar rămâne în urma nodului de text pe care îl actualizează React
+    <span key={text} ref={ref} className={`scramble ${className ?? ''}`}>
       {text}
     </span>
   );

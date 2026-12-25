@@ -2,6 +2,7 @@ import React, { useCallback, useEffect } from 'react';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { Project } from '../types';
 import { ProjectArt } from './ProjectArt';
+import { loc, useLang, useT } from '../lib/lang';
 
 interface Props {
   project: Project | null;
@@ -10,7 +11,10 @@ interface Props {
 }
 
 /** Lightbox-ul din template, adaptat ca studiu de caz: săgeți, contor, tastatură. */
-export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
+export const CaseStudy: React.FC<Props> = ({ project: raw, onChange, onClose }) => {
+  const t = useT();
+  const { lang } = useLang();
+  const project = raw ? loc(raw, lang) : null;
   const index = project ? PROJECTS_DATA.findIndex((p) => p.id === project.id) : -1;
 
   const step = useCallback(
@@ -62,21 +66,21 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => step(-1)}
-            aria-label="Proiectul anterior"
+            aria-label={t('Proiectul anterior', 'Previous project')}
             className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-bg"
           >
             ←
           </button>
           <button
             onClick={() => step(1)}
-            aria-label="Proiectul următor"
+            aria-label={t('Proiectul următor', 'Next project')}
             className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-bg"
           >
             →
           </button>
           <button
             onClick={onClose}
-            aria-label="Închide"
+            aria-label={t('Închide', 'Close')}
             className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-bg"
           >
             ✕
@@ -111,9 +115,9 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
         {/* meta */}
         <div className="mb-12 grid gap-y-6 border-y border-line-soft py-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ...(project.year ? [{ k: 'An', v: project.year }] : []),
-            { k: 'Status', v: project.status === 'live' ? 'Live' : 'În lucru' },
-            ...(project.fontPairing ? [{ k: 'Tipografie', v: project.fontPairing }] : []),
+            ...(project.year ? [{ k: t('An', 'Year'), v: project.year }] : []),
+            { k: 'Status', v: project.status === 'live' ? 'Live' : t('În lucru', 'In progress') },
+            ...(project.fontPairing ? [{ k: t('Tipografie', 'Typography'), v: project.fontPairing }] : []),
           ].map((m) => (
             <div key={m.k}>
               <div className="meta mb-1.5">{m.k}</div>
@@ -125,7 +129,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
         {/* poveste + ce am construit */}
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
           <div>
-            <h3 className="eyebrow mb-4">Povestea</h3>
+            <h3 className="eyebrow mb-4">{t('Povestea', 'The story')}</h3>
             <p className="display text-[1.35rem] leading-snug text-white">{project.tagline}</p>
             <p className="mt-5 text-[0.95rem] leading-relaxed text-muted">{project.fullStory}</p>
 
@@ -142,7 +146,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
           </div>
 
           <div>
-            <h3 className="eyebrow mb-4">Ce are înăuntru</h3>
+            <h3 className="eyebrow mb-4">{t('Ce are înăuntru', 'What is inside')}</h3>
             <ul>
               {project.features.map((f) => (
                 <li
@@ -154,7 +158,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
               ))}
             </ul>
 
-            <h3 className="eyebrow mb-3 mt-9">Cu ce l-am făcut</h3>
+            <h3 className="eyebrow mb-3 mt-9">{t('Cu ce l-am făcut', 'What we used')}</h3>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               {project.tags.map((t) => (
                 <span key={t} className="text-[0.78rem] font-semibold uppercase tracking-wider2 text-muted">
@@ -163,7 +167,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
               ))}
             </div>
 
-            <h3 className="eyebrow mb-3 mt-9">Culorile</h3>
+            <h3 className="eyebrow mb-3 mt-9">{t('Culorile', 'Colours')}</h3>
             <div className="flex gap-2">
               {project.paletteSwatches.map((c) => (
                 <div key={c} className="h-12 flex-1 border border-line" style={{ background: c }} title={c} />

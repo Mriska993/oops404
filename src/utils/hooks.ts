@@ -20,7 +20,9 @@ export const useRevealObserver = () => {
           }
         });
       },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.06 }
+      // rootMargin pozitiv: elementul începe să apară ÎNAINTE să intre în ecran,
+      // așa că la sărituri între secțiuni nu apar zone goale
+      { rootMargin: '0px 0px 25% 0px', threshold: 0 }
     );
 
     const scan = () => {

@@ -4,27 +4,33 @@ import { Project } from '../types';
 import { ProjectArt } from './ProjectArt';
 import { SiteFrame } from './SiteFrame';
 import { CurvedGallery } from './fx/CurvedGallery';
+import { loc, useLang, useT } from '../lib/lang';
 
 const FILTERS = [
-  { id: 'all', label: 'Toate' },
-  { id: 'web', label: 'Site-uri' },
-  { id: 'app', label: 'Aplicații' },
+  { id: 'all', label: 'Toate', en: 'All' },
+  { id: 'web', label: 'Site-uri', en: 'Sites' },
+  { id: 'app', label: 'Aplicații', en: 'Apps' },
 ];
 
 const VEDERI = [
-  { id: 'curba', label: 'Perete 3D' },
-  { id: 'grila', label: 'Grilă' },
+  { id: 'curba', label: 'Perete 3D', en: '3D wall' },
+  { id: 'grila', label: 'Grilă', en: 'Grid' },
 ] as const;
 
 type Vedere = (typeof VEDERI)[number]['id'];
 
 export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpenProject }) => {
+  const t = useT();
+  const { lang } = useLang();
   const [filter, setFilter] = useState('all');
   const [vedere, setVedere] = useState<Vedere>('curba');
 
   const visible = useMemo(
-    () => (filter === 'all' ? PROJECTS_DATA : PROJECTS_DATA.filter((p) => p.category === filter)),
-    [filter]
+    () =>
+      (filter === 'all' ? PROJECTS_DATA : PROJECTS_DATA.filter((p) => p.category === filter)).map((p) =>
+        loc(p, lang)
+      ),
+    [filter, lang]
   );
 
   return (
@@ -32,7 +38,7 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
       <div className="shell">
         <div className="reveal mb-12 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
           <div>
-            <span className="eyebrow">Portofoliu</span>
+            <span className="eyebrow">{t('Portofoliu', 'Portfolio')}</span>
             <h2 className="display mt-3 text-[clamp(1.72rem,5.4vw,3.12rem)]">
               Proof of
               <br />
@@ -40,13 +46,16 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
             </h2>
           </div>
           <p className="text-[0.95rem] leading-relaxed text-muted">
-            Proiecte reale, concepte experimentale și idei transformate în experiențe digitale.
+            {t(
+              'Proiecte reale, concepte experimentale și idei transformate în experiențe digitale.',
+              'Real projects, experimental concepts and ideas turned into digital experiences.'
+            )}
           </p>
         </div>
 
         {/* controls */}
         <div className="reveal mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-line-soft pb-5">
-          <span className="eyebrow">Ce-am construit</span>
+          <span className="eyebrow">{t('Ce-am construit', 'What we built')}</span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {FILTERS.map((f) => (
               <button
@@ -54,7 +63,7 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
                 onClick={() => setFilter(f.id)}
                 className={`tab ${filter === f.id ? 'is-active' : ''}`}
               >
-                {f.label}
+                {lang === 'en' ? f.en : f.label}
               </button>
             ))}
             <span className="hidden h-4 w-px bg-line sm:block" aria-hidden="true" />
@@ -65,7 +74,7 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
                 aria-pressed={vedere === v.id}
                 className={`tab ${vedere === v.id ? 'is-active' : ''}`}
               >
-                {v.label}
+                {lang === 'en' ? v.en : v.label}
               </button>
             ))}
           </div>
@@ -73,8 +82,14 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
 
         <p className="reveal mb-8 text-[0.78rem] text-dim">
           {vedere === 'curba'
-            ? 'Trage de perete ca să-l învârți. Click pe o poză și îți povestim proiectul.'
-            : 'Ține mouse-ul pe o fereastră și pagina se derulează singură. Un click te duce pe site-ul adevărat.'}
+            ? t(
+                'Trage de perete ca să-l învârți. Click pe o poză și îți povestim proiectul.',
+                'Drag the wall to spin it. Click a picture and we will tell you the story.'
+              )
+            : t(
+                'Ține mouse-ul pe o fereastră și pagina se derulează singură. Un click te duce pe site-ul adevărat.',
+                'Hold the mouse over a window and the page scrolls by itself. A click takes you to the real site.'
+              )}
         </p>
       </div>
 
@@ -103,7 +118,7 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
                     target="_blank"
                     rel="noreferrer"
                     data-cursor="DESCHIDE ↗"
-                    aria-label={`Deschide ${project.title} într-o filă nouă`}
+                    aria-label={t(`Deschide ${project.title} într-o filă nouă`, `Open ${project.title} in a new tab`)}
                     className="block"
                   >
                     <Preview project={project} index={i} />
@@ -132,7 +147,7 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
                       onClick={() => onOpenProject(project)}
                       className="link-draw text-[0.72rem] font-bold uppercase tracking-wider2"
                     >
-                      Povestea
+                      {t('Povestea', 'The story')}
                     </button>
                     <span className="meta gilt">{String(i + 1).padStart(2, '0')}</span>
                   </div>
@@ -146,9 +161,18 @@ export const Work: React.FC<{ onOpenProject: (p: Project) => void }> = ({ onOpen
       {/* nota despre ce urmează */}
       <div className="shell">
         <p className="reveal mt-12 border-t border-line-soft pt-6 text-[0.85rem] leading-relaxed text-muted">
-          <span className="text-white">Toate cele {PROJECTS_DATA.length} sunt produsele noastre.</span> Le-am
-          dus de la idee până la lansare pe banii și pe nopțile noastre, tocmai ca să ai ce verifica
-          înainte să ne încredințezi un proiect.
+          {t(
+            <>
+              <span className="text-white">Toate cele {PROJECTS_DATA.length} sunt produsele noastre.</span> Le-am
+              dus de la idee până la lansare pe banii și pe nopțile noastre, tocmai ca să ai ce verifica
+              înainte să ne încredințezi un proiect.
+            </>,
+            <>
+              <span className="text-white">All {PROJECTS_DATA.length} are our own products.</span> We took them from
+              idea to launch with our own money and our own nights, precisely so you have something to check
+              before trusting us with a project.
+            </>
+          )}
         </p>
       </div>
     </section>

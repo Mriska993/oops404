@@ -4,8 +4,34 @@ import { Link } from 'react-router-dom';
 import { NAV_LINKS, SITE } from '../data/site';
 import { Logo } from './Logo';
 import { Scramble } from './fx/Scramble';
+import { useLang, useT } from '../lib/lang';
+
+/** RO | EN, în bară și în meniul de telefon. */
+export const LangSwitch: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const { lang, setLang } = useLang();
+  return (
+    <div className={`flex items-center gap-2 text-[0.78rem] font-bold tracking-wider2 ${className}`} role="group" aria-label="Limba / Language">
+      {(['ro', 'en'] as const).map((l, i) => (
+        <React.Fragment key={l}>
+          {i > 0 && <span className="text-dim" aria-hidden="true">/</span>}
+          <button
+            type="button"
+            onClick={() => setLang(l)}
+            aria-pressed={lang === l}
+            lang={l}
+            className={`uppercase transition-colors ${lang === l ? 'text-white' : 'text-dim hover:text-white'}`}
+          >
+            {l}
+          </button>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
 
 export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTerminal }) => {
+  const t = useT();
+  const { lang } = useLang();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   // inaltimea header-ului, masurata la deschidere: panoul incepe exact sub el
@@ -24,7 +50,7 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
       <div className="shell flex items-center justify-between py-5">
         {/* logo */}
         <Link to="/" className="logo-link" aria-label="OOPS404 — acasă">
-          <Logo className="h-11 w-auto sm:h-12" />
+          <Logo className="logo-nav h-12 w-auto sm:h-14" />
         </Link>
 
         {/* nav */}
@@ -33,10 +59,10 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
             <Link
               key={l.id}
               to={l.href}
-              aria-label={l.label}
+              aria-label={lang === 'en' ? l.en : l.label}
               className="text-[0.95rem] text-muted transition-colors hover:text-white"
             >
-              <Scramble text={l.label} />
+              <Scramble text={lang === 'en' ? l.en : l.label} />
             </Link>
           ))}
           <button
@@ -48,16 +74,21 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
           </button>
         </nav>
 
-        {/* status */}
-        <div className="hidden items-center gap-2.5 md:flex lg:hidden xl:flex">
-          <span className="size-1.5 rounded-full bg-signal" />
-          <span className="meta">{SITE.availability}</span>
+        {/* limba + disponibilitate */}
+        <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-2.5 xl:flex">
+            <span className="size-1.5 rounded-full bg-signal" />
+            <span className="meta">
+              {t(`Liberi pentru ${SITE.slots} proiecte`, `Open for ${SITE.slots} projects`)}
+            </span>
+          </div>
+          <LangSwitch />
         </div>
 
         {/* burger */}
         <button
           onClick={() => setOpen((v) => !v)}
-          aria-label={open ? 'Închide meniul' : 'Deschide meniul'}
+          aria-label={open ? t('Închide meniul', 'Close menu') : t('Deschide meniul', 'Open menu')}
           aria-expanded={open}
           className="flex flex-col gap-[5px] lg:hidden"
         >
@@ -91,7 +122,7 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
                 onClick={() => setOpen(false)}
                 className="flex items-baseline justify-between border-b border-line-soft py-5"
               >
-                <span className="text-[1.15rem] text-white">{l.label}</span>
+                <span className="text-[1.15rem] text-white">{lang === 'en' ? l.en : l.label}</span>
                 <span className="meta">0{i + 1}</span>
               </Link>
             ))}
@@ -107,8 +138,10 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
               <span className="meta">0{NAV_LINKS.length + 1}</span>
             </button>
 
-            <a href={`mailto:${SITE.email}`} className="btn btn--ember mt-10 w-full">
-              Hai să vorbim
+            <LangSwitch className="mt-8" />
+
+            <a href={`mailto:${SITE.email}`} className="btn btn--ember mt-6 w-full">
+              {t('Hai să vorbim', "Let's talk")}
             </a>
           </div>
         </div>,

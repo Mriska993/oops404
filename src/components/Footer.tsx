@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { NAV_LINKS, SITE } from '../data/site';
+import { FOOTER_LINKS, SITE } from '../data/site';
+import { useLang, useT } from '../lib/lang';
 import { LEGAL_DOCS } from '../lib/legal';
 import { redeschide } from '../lib/consent';
 import { Logo } from './Logo';
@@ -10,12 +11,18 @@ import { PaperToss } from './fx/PaperToss';
  * Subsolul e același pe toate paginile — de aceea a ieșit din `Contact.tsx`,
  * unde stătea lipit de formular și nu putea fi folosit pe blog sau pe paginile legale.
  */
-export const Footer: React.FC = () => (
+export const Footer: React.FC = () => {
+  const t = useT();
+  const { lang } = useLang();
+  return (
   <footer className="border-t border-line">
     <PaperToss />
     <div className="shell py-20">
       <div className="reveal mb-20">
-        <span className="eyebrow mb-4 block">Avem loc încă pentru un proiect frumos</span>
+        <span className="eyebrow mb-4 block">{t(
+            `Mai avem loc pentru ${SITE.slots} proiecte frumoase`,
+            `We still have room for ${SITE.slots} great projects`
+          )}</span>
         <a
           href={`mailto:${SITE.email}`}
           className="display block break-all text-[clamp(1.3rem,3vw,2.4rem)] text-white transition-opacity hover:opacity-70"
@@ -32,21 +39,21 @@ export const Footer: React.FC = () => (
       </div>
 
       <div className="grid gap-10 border-t border-line-soft pt-10 sm:grid-cols-2 lg:grid-cols-4">
-        <nav aria-label="Secțiuni">
+        <nav aria-label={t('Secțiuni', 'Sections')}>
           <h2 className="meta mb-4">Site</h2>
           <ul className="space-y-2.5">
-            {NAV_LINKS.map((l) => (
+            {FOOTER_LINKS.map((l) => (
               <li key={l.id}>
                 <Link to={l.href} className="text-[0.85rem] text-muted transition-colors hover:text-white">
-                  {l.label}
+                  {lang === 'en' ? l.en : l.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <nav aria-label="Citește">
-          <h2 className="meta mb-4">De citit</h2>
+        <nav aria-label={t('Citește', 'Read')}>
+          <h2 className="meta mb-4">{t('De citit', 'Read')}</h2>
           <ul className="space-y-2.5">
             <li>
               <Link to="/blog" className="text-[0.85rem] text-muted transition-colors hover:text-white">
@@ -79,7 +86,7 @@ export const Footer: React.FC = () => (
                 onClick={redeschide}
                 className="text-left text-[0.85rem] text-muted transition-colors hover:text-white"
               >
-                Setări cookie-uri
+                {t('Setări cookie-uri', 'Cookie settings')}
               </button>
             </li>
           </ul>
@@ -108,7 +115,7 @@ export const Footer: React.FC = () => (
                 </a>
               </li>
             ))}
-            <li className="text-[0.85rem] text-dim">{SITE.location}</li>
+            <li className="text-[0.85rem] text-dim">{t(SITE.location, 'Romania · remote-first')}</li>
           </ul>
         </div>
       </div>
@@ -121,3 +128,4 @@ export const Footer: React.FC = () => (
     </div>
   </footer>
 );
+};

@@ -11,6 +11,8 @@ import React, { useEffect, useRef, useState } from 'react';
   rotește. Bucla se oprește când totul stă pe loc sau când banda nu se vede.
 */
 
+import { useT } from '../../lib/lang';
+
 type Bila = {
   x: number;
   y: number;
@@ -22,6 +24,15 @@ type Bila = {
   sprite: HTMLCanvasElement;
   tinut: boolean;
   intrat: number; // >0: tocmai a intrat la coș, se stinge
+};
+
+const MESAJE_EN: Record<number, string> = {
+  1: 'First draft. This is how every project starts.',
+  3: 'Three. One more and we have an idea.',
+  5: 'Five! We almost know what we are doing.',
+  8: 'Eight drafts. That is already a meeting.',
+  12: 'Twelve. No clue, but somehow it works.',
+  20: 'Twenty. Hired. When can you start?',
 };
 
 const MESAJE: Record<number, string> = {
@@ -183,7 +194,8 @@ export const PaperToss: React.FC = () => {
   const panza = useRef<HTMLCanvasElement>(null);
   const cos = useRef<HTMLDivElement>(null);
   const [scor, setScor] = useState(0);
-  const [mesaj, setMesaj] = useState<string | null>(null);
+  const t = useT();
+  const [mesaj, setMesaj] = useState<number | null>(null);
 
   useEffect(() => {
     const el = banda.current!;
@@ -280,8 +292,7 @@ export const PaperToss: React.FC = () => {
     const inscrie = () => {
       puncte += 1;
       setScor(puncte);
-      const m = MESAJE[puncte];
-      if (m) setMesaj(m);
+      if (MESAJE[puncte]) setMesaj(puncte);
     };
 
     const pas = (dt: number) => {
@@ -553,13 +564,15 @@ export const PaperToss: React.FC = () => {
 
       <div className="toss__hud">
         <div>
-          <span className="eyebrow block">Pauză de ciorne</span>
+          <span className="eyebrow block">{t('Pauză de ciorne', 'Draft break')}</span>
           <span className="meta mt-2 block">
-            La coș: <span className="text-white">{scor}</span>
+            {t('La coș', 'In the bin')}: <span className="text-white">{scor}</span>
           </span>
         </div>
         <p className="toss__msg" aria-live="polite">
-          {mesaj ?? 'Prinde o ciornă și arunc-o la coș.'}
+          {mesaj !== null
+            ? t(MESAJE[mesaj], MESAJE_EN[mesaj])
+            : t('Prinde o ciornă și arunc-o la coș.', 'Grab a draft and toss it in the bin.')}
         </p>
       </div>
 
@@ -579,10 +592,10 @@ export const PaperToss: React.FC = () => {
             />
           ))}
         </svg>
-        <span className="toss__binlabel">coș</span>
+        <span className="toss__binlabel">{t('coș', 'bin')}</span>
       </div>
 
-      <canvas ref={panza} className="toss__canvas" aria-label="Joc: ciorne mototolite pe care le poți arunca la coș" role="img" />
+      <canvas ref={panza} className="toss__canvas" aria-label={t('Joc: ciorne mototolite pe care le poți arunca la coș', 'Game: crumpled drafts you can toss into the bin')} role="img" />
     </div>
   );
 };

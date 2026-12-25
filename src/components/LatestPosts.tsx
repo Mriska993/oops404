@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { POSTS, formatDate } from '../lib/blog';
+import { useT } from '../lib/lang';
 
 /** Ultimele articole, pe pagina principală. Dacă blogul e gol, secțiunea nu apare deloc. */
 export const LatestPosts: React.FC = () => {
+  const t = useT();
   const latest = POSTS.slice(0, 3);
   if (latest.length === 0) return null;
 
@@ -11,9 +13,9 @@ export const LatestPosts: React.FC = () => {
     <section id="blog" className="scroll-mt-20 border-t border-line-soft py-24 sm:py-28">
       <div className="shell">
         <div className="reveal mb-10 flex flex-wrap items-baseline justify-between gap-4 border-b border-line-soft pb-5">
-          <span className="eyebrow">Ce mai scriem</span>
+          <span className="eyebrow">{t('Ce mai scriem', 'What we write')}</span>
           <Link to="/blog" className="link-draw text-[0.72rem] font-bold uppercase tracking-wider2">
-            Tot blogul ↗
+            {t('Tot blogul', 'The whole blog')} ↗
           </Link>
         </div>
 

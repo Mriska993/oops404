@@ -20,6 +20,7 @@ import { LEGAL_DOCS } from './lib/legal';
 import { useHead } from './lib/head';
 import { initConsimtamant, trimitePagina } from './lib/consent';
 import { useKonami, usePointerFx, useRevealObserver } from './utils/hooks';
+import { LangProvider, useT } from './lib/lang';
 
 /**
  * Derularea la schimbarea rutei.
@@ -31,8 +32,25 @@ import { useKonami, usePointerFx, useRevealObserver } from './utils/hooks';
 const ScrollManager: React.FC = () => {
   const { pathname, hash } = useLocation();
 
+  /**
+   * La o săritură spre o secțiune (meniu, butoane cu #ancoră), derularea trece peste toate
+   * cele dintre ele. Dacă acelea apar abia când le ajunge ochiul, pe drum se văd ecrane goale.
+   * Așa că, înainte de săritură, le arătăm pe toate (apariția durează oricum doar o jumătate de secundă).
+   */
+  useEffect(() => {
+    const arataTot = () => document.querySelectorAll('.reveal:not(.is-in)').forEach((el) => el.classList.add('is-in'));
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href]');
+      const href = a?.getAttribute('href') ?? '';
+      if (href.startsWith('#') || href.startsWith('/#')) arataTot();
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+
   useEffect(() => {
     if (hash) {
+      document.querySelectorAll('.reveal:not(.is-in)').forEach((el) => el.classList.add('is-in'));
       // elementul există abia după ce React a desenat noua rută
       const tinta = document.getElementById(hash.slice(1));
       if (tinta) {
@@ -48,6 +66,7 @@ const ScrollManager: React.FC = () => {
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
+  const t = useT();
   const [terminal, setTerminal] = useState(false);
 
   useRevealObserver();
@@ -75,7 +94,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         href="#continut"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-bg"
       >
-        Sari la conținut
+        {t('Sari la conținut', 'Skip to content')}
       </a>
 
       <Header onOpenTerminal={() => setTerminal(true)} />
@@ -91,7 +110,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 export const App: React.FC = () => (
-  <>
+  <LangProvider>
     <ScrollManager />
     <Layout>
       <Routes>
@@ -107,7 +126,7 @@ export const App: React.FC = () => (
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
-  </>
+  </LangProvider>
 );
 
 export default App;

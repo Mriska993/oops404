@@ -26,9 +26,11 @@ export interface Project {
    */
   shot?: string;
   status: 'live' | 'in_progress';
-  /** Culoarea dominantă a proiectului, luată din capturi. */
+  /** Culoarea dominantă a proiectului, citită din site-ul live. */
   color: string;
   paletteSwatches: string[];
+  /** Traducerea în engleză; câmpurile lipsă cad pe română. */
+  en?: Partial<Pick<Project, 'categoryLabel' | 'tagline' | 'description' | 'fullStory' | 'features'>>;
 }
 
 export interface Service {
@@ -40,6 +42,7 @@ export interface Service {
   deliverables: string[];
   techStack: string[];
   iconName: string;
+  en?: Partial<Pick<Service, 'title' | 'tagline' | 'description' | 'deliverables'>>;
 }
 
 export interface TeamMember {
@@ -61,6 +64,7 @@ export interface TeamMember {
     github?: string;
     linkedin?: string;
   };
+  en?: Partial<Pick<TeamMember, 'role' | 'bio' | 'quote'>>;
 }
 
 export interface FAQItem {
@@ -68,6 +72,7 @@ export interface FAQItem {
   question: string;
   answer: string;
   tag: string;
+  en?: Partial<Pick<FAQItem, 'question' | 'answer' | 'tag'>>;
 }
 
 export interface EstimatorOption {
@@ -76,4 +81,19 @@ export interface EstimatorOption {
   description: string;
   basePrice: number;
   durationWeeks: number;
+  /** Ce intră în prețul de bază. Tot ce nu e aici se adaugă din lista de extra. */
+  included: string[];
+  en?: Partial<Pick<EstimatorOption, 'label' | 'description' | 'included'>>;
+}
+
+export interface EstimatorAddon {
+  id: string;
+  label: string;
+  price: number;
+  timeDays: number;
+  /** Opțiunile din același grup se exclud (ex.: animații simple vs. experiență cinematică). */
+  group?: string;
+  /** Prețul e „de la”: se stabilește final după ce vedem ideea. */
+  from?: boolean;
+  en?: { label: string };
 }
