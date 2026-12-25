@@ -61,36 +61,35 @@ export const PROJECTS_DATA: Project[] = [
     description:
       'Portofoliul Anei-Maria, designerul care lucrează acolo unde randările 3D și arhitectura se întâlnesc cu designul grafic și brandingul.',
     fullStory:
-      'L-am construit în jurul lucrărilor ei: titluri mari, cu un serif de afiș și variante outline, mult contrast pe fundal închis și un coral care îți duce ochiul unde trebuie. Are patru părți: despre, servicii, lucrări și un buton de contact direct.',
+      'Prima pagină e un portret în roșu, cu litere uriașe. De acolo intri într-un perete 3D de capitole: Digital, OOPS404, Arhitectură, Interior, 3D și Grafică. Îl învârți cu rotița sau tragi de el, iar un clic pe orice lucrare o deschide pe tot ecranul. Indexul, despre ea și contactul sunt la un clic distanță.',
     year: '2026',
     tags: ['Portofoliu', '3D & Arch Viz', 'Branding', 'Graphic Design', 'Editorial UI'],
     features: [
-      'Tipografie de revistă, cu serif mare și variantă outline',
-      'Galerie de randări 3D și vizualizări de arhitectură',
-      'Despre, Servicii și Lucrări, fără nimic în plus',
-      'Semn de disponibilitate și contact direct',
+      'Perete 3D de capitole, pe care îl învârți cu rotița sau cu degetul',
+      'Cadre care se mișcă la scroll pentru proiectele web',
+      'Index pe tot ecranul și vizualizare completă a fiecărei lucrări',
+      'Portret în roșu, cu tipografie uriașă, pe prima pagină',
     ],
-    // Runiga = titluri hero/proiecte, Space Grotesk = titluri secundare + nav, Inter = body.
-    // Accente: Nevera (etichete ALL-CAPS), Zaslia (logo), Priestacy (caligrafic, footer).
-    fontPairing: 'Runiga / Space Grotesk / Inter',
+    // Runiga = titluri mari, Plus Jakarta Sans = text + etichete, Fraunces italic = accente.
+    fontPairing: 'Runiga / Plus Jakarta Sans / Fraunces',
     liveUrl: 'https://anamariabadea.com',
     image: '/work/ana-maria-badea.webp',
     cover: '/work/covers/badea.webp',
     shot: '/work/shots/badea.webp',
     status: 'live',
-    color: '#FF6050',
-    paletteSwatches: ['#FF6050', '#E9EDF2', '#12161A', '#0B0E12', '#A0A8B2'],
+    color: '#DD2116',
+    paletteSwatches: ['#DD2116', '#FF6050', '#E9EDF2', '#12161A', '#0B0E12'],
     en: {
       categoryLabel: 'Personal portfolio',
       description:
         'The portfolio of Ana-Maria, a designer working where 3D and architectural visualisation meet graphic design and branding.',
       fullStory:
-        'We built it around her work: big headlines with a poster serif and outline variants, plenty of contrast on a dark background and a coral that leads the eye where it should go. It has four parts: about, services, work and a direct contact button.',
+        'The first screen is a portrait in red with huge type. From there you step into a 3D wall of chapters: Digital, OOPS404, Architecture, Interior, 3D and Graphic. Spin it with the wheel or drag it, and a click on any piece opens it full screen. The index, the about page and contact are one click away.',
       features: [
-        'Magazine-style typography, with a big serif and an outline variant',
-        'A gallery of 3D renders and architectural visualisations',
-        'About, Services and Work, nothing more',
-        'An availability badge and direct contact',
+        'A 3D wall of chapters you spin with the wheel or your finger',
+        'Frames that move as you scroll, for the web projects',
+        'A full-screen index and a full view of every piece',
+        'A portrait in red with huge type on the first screen',
       ],
     },
   },
