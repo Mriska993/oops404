@@ -1329,8 +1329,6 @@ h2.display.reveal.is-in {
   display: block;
   width: 100%;
   height: auto;
-  filter: grayscale(55%) brightness(0.85);
-  transition: filter 0.7s ease;
   pointer-events: none;
   will-change: transform;
   animation: cg-scroll 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
@@ -1346,10 +1344,6 @@ h2.display.reveal.is-in {
 }
 @media (prefers-reduced-motion: reduce) {
   .cg__tile img { animation: none; }
-}
-.cg__col.is-front .cg__tile img,
-.cg__tile:hover img {
-  filter: none;
 }
 .cg__col.is-front .cg__tile {
   border-color: rgba(228, 80, 31, 0.55);

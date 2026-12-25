@@ -4,6 +4,8 @@ import { Project } from '../types';
  * TOATE sunt proiecte proprii, nu lucrări comandate de clienți. Lucrăm amândoi la fiecare,
  * de aceea nu există un câmp „autor".
  * Scris după capturile reale din public/work/ — nu completa cu presupuneri.
+ * Culorile (`color`, `paletteSwatches`) sunt citite din site-urile live (stilurile calculate din
+ * pagină), nu ghicite din capturi: cînd un site își schimbă tema, se actualizează de aici.
  */
 export const PROJECTS_DATA: Project[] = [
   {
@@ -33,8 +35,8 @@ export const PROJECTS_DATA: Project[] = [
     cover: '/work/covers/rham.webp',
     shot: '/work/shots/rham.webp',
     status: 'live',
-    color: '#E11020',
-    paletteSwatches: ['#E11020', '#FF4A4A', '#160A0C', '#070405', '#8A8A93'],
+    color: '#E10600',
+    paletteSwatches: ['#E10600', '#C8A24A', '#12A594', '#090909', '#F6F6F6'],
   },
   {
     id: 'ana-maria-badea',
@@ -63,8 +65,8 @@ export const PROJECTS_DATA: Project[] = [
     cover: '/work/covers/badea.webp',
     shot: '/work/shots/badea.webp',
     status: 'live',
-    color: '#E8503A',
-    paletteSwatches: ['#E8503A', '#F0EFEA', '#171B1E', '#0B0E10', '#8A9095'],
+    color: '#FF6050',
+    paletteSwatches: ['#FF6050', '#E9EDF2', '#12161A', '#0B0E12', '#A0A8B2'],
   },
   {
     id: 'omnichat',
@@ -95,8 +97,8 @@ export const PROJECTS_DATA: Project[] = [
     cover: '/work/covers/omnichat.webp',
     shot: '/work/shots/omnichat.webp',
     status: 'live',
-    color: '#12A05C',
-    paletteSwatches: ['#12A05C', '#D8F3E5', '#0F1B2A', '#FFFFFF', '#6B7A8C'],
+    color: '#FF6B2B',
+    paletteSwatches: ['#FF6B2B', '#FF8A3D', '#01B39B', '#0E0F13', '#F3F0EA'],
   },
   {
     id: 'depozio',
@@ -126,8 +128,8 @@ export const PROJECTS_DATA: Project[] = [
     cover: '/work/covers/depozio.webp',
     shot: '/work/shots/depozio.webp',
     status: 'live',
-    color: '#0E7A5F',
-    paletteSwatches: ['#0E7A5F', '#D6EFE4', '#0B1220', '#FFFFFF', '#64748B'],
+    color: '#0F766E',
+    paletteSwatches: ['#0F766E', '#E0F1ED', '#0F3D3A', '#F7FAF9', '#5EEAD4'],
   },
   {
     id: '3bobite',
@@ -159,9 +161,9 @@ export const PROJECTS_DATA: Project[] = [
     image: '/work/3bobite.webp',
     shot: '/work/shots/3bobite.webp',
     status: 'in_progress',
-    // Culorile temei noi: liliac pe fundal, coral din logo, galben și mov din stickere.
-    color: '#8B5CF6',
-    paletteSwatches: ['#152238', '#EDE7F6', '#FF5A4E', '#8B5CF6', '#FFD13B'],
+    // Culorile site-ului live: bleumarin la text, coral din logo, mov și galben din stickere.
+    color: '#7A46E4',
+    paletteSwatches: ['#152238', '#FAF7FE', '#FF5A4E', '#7A46E4', '#FFD13B'],
   },
   {
     id: 'notata',
@@ -192,7 +194,7 @@ export const PROJECTS_DATA: Project[] = [
     cover: '/work/covers/notata.webp',
     shot: '/work/shots/notata.webp',
     status: 'live',
-    color: '#D76543',
-    paletteSwatches: ['#D76543', '#EDAE49', '#627762', '#F6F2E9', '#1F2421'],
+    color: '#D62828',
+    paletteSwatches: ['#D62828', '#8B1E1E', '#1E1E1E', '#FAF7F2', '#5C544C'],
   },
 ];
