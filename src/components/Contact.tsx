@@ -130,7 +130,7 @@ export const Contact: React.FC = () => {
                     rel="noreferrer"
                     className="flex items-center justify-between border-b border-line-soft py-5 transition-colors hover:text-white"
                   >
-                    <span className="meta">Telefon · WhatsApp</span>
+                    <span className="meta">{t('Telefon', 'Phone')} · WhatsApp</span>
                     <span className="text-[0.95rem]">{p.display} ↗</span>
                   </a>
                 ))}

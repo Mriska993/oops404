@@ -30,7 +30,7 @@ export interface Project {
   color: string;
   paletteSwatches: string[];
   /** Traducerea în engleză; câmpurile lipsă cad pe română. */
-  en?: Partial<Pick<Project, 'categoryLabel' | 'tagline' | 'description' | 'fullStory' | 'features'>>;
+  en?: Partial<Pick<Project, 'categoryLabel' | 'tagline' | 'description' | 'fullStory' | 'features' | 'metrics'>>;
 }
 
 export interface Service {

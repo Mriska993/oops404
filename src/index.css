@@ -1063,8 +1063,9 @@ h2.display.reveal.is-in {
 
 /* ---------- SFOARA (dark ↔ light) ---------- */
 .cord {
-  --cord-right: 12px;
-  --cord-l: 112px;
+  /* pe telefon sfoara stă în marja liberă din dreapta, ca să nu acopere textul */
+  --cord-right: 7px;
+  --cord-l: 104px;
   position: fixed;
   top: 0;
   right: var(--cord-right);
@@ -1553,4 +1554,26 @@ h2.display.reveal.is-in {
 }
 :root[data-theme='light'] .logo-nav {
   filter: drop-shadow(0 0 0.4px rgba(238, 46, 36, 0.7));
+}
+
+/* ---------- TELEFON: mărimi la care se atinge bine ----------
+   - câmpurile de formular la 16px: sub 16px, Safari pe iPhone face zoom pe pagină când le atingi
+   - filtrele și butoanele-text au minim ~44px înălțime de atins, deși par mici */
+@media (max-width: 767px) {
+  .field {
+    font-size: 16px;
+  }
+  .tab {
+    padding: 12px 0;
+  }
+  .tab.is-active::after {
+    bottom: 6px;
+  }
+  .cg__pick {
+    padding: 0.7rem 0;
+  }
+  .link-draw {
+    display: inline-block;
+    padding: 6px 0;
+  }
 }

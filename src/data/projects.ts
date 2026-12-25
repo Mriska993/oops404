@@ -128,6 +128,11 @@ export const PROJECTS_DATA: Project[] = [
     en: {
       categoryLabel: 'SaaS / AI sales assistant',
       tagline: 'The AI assistant that answers your customers automatically, 24/7.',
+      metrics: [
+        { label: 'Response time', value: '<2s' },
+        { label: 'Unified channels', value: '3' },
+        { label: 'Full setup', value: '15 min' },
+      ],
       description:
         'An AI assistant that replies to customers on your site, WhatsApp and Facebook, day and night, without hiring anyone. You can be up and running in 15 minutes.',
       fullStory:
@@ -173,6 +178,11 @@ export const PROJECTS_DATA: Project[] = [
     en: {
       categoryLabel: 'SaaS / WMS for eCommerce',
       tagline: 'WMS software for eCommerce. Your warehouse, fully under control.',
+      metrics: [
+        { label: 'Label generation', value: '1.2 s' },
+        { label: 'Trial', value: '14 days' },
+        { label: 'Implementation', value: 'days' },
+      ],
       description:
         'You receive orders, pick them with a scanner without mistakes, the Sameday and GLS labels generate themselves and you always know what is in stock. All from a single platform.',
       fullStory:
@@ -221,6 +231,11 @@ export const PROJECTS_DATA: Project[] = [
     en: {
       categoryLabel: 'Health record for pets',
       tagline: 'Because they cannot speak, but they love us unconditionally.',
+      metrics: [
+        { label: 'Cost', value: 'free' },
+        { label: 'Ads', value: '0' },
+        { label: 'Emergency page via QR', value: '30 s' },
+      ],
       description:
         'The health record of your dog or cat, on your phone: vaccines, deworming, weight, documents and an emergency page any vet can open by scanning a QR code. Free, ad-free, in Romanian.',
       fullStory:
@@ -267,6 +282,11 @@ export const PROJECTS_DATA: Project[] = [
     en: {
       categoryLabel: 'SaaS / Table ordering for HoReCa',
       tagline: 'A good meal starts with a “be right there”.',
+      metrics: [
+        { label: 'Apps to install', value: '0' },
+        { label: 'Synced screens', value: '3' },
+        { label: 'Founder price', value: '149 lei/month' },
+      ],
       description:
         'notata puts the table, the customer, the waiter and the kitchen on the same thread. The customer scans the QR code on the table and orders from the browser, installing nothing, and the order appears right on the kitchen screen.',
       fullStory:

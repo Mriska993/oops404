@@ -4,7 +4,7 @@ import { ascultaTema, schimbaTema, temaCurenta, Tema } from '../../lib/theme';
 /** Ține minte că omul a descoperit sfoara, ca indiciul să nu mai apară. */
 const CHEIE_INDICIU = 'oops404-sfoara';
 
-const lungime = () => (window.innerWidth < 768 ? 112 : 132);
+const lungime = () => (window.innerWidth < 768 ? 104 : 132);
 const limita = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /**
