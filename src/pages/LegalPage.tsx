@@ -18,7 +18,7 @@ export const LegalPage: React.FC<{ slug?: string }> = ({ slug: fixed }) => {
       <header className="py-16 sm:py-20">
         <div className="shell">
           <span className="eyebrow">Legal</span>
-          <h1 className="display mt-3 max-w-3xl text-[clamp(2.2rem,5.5vw,4rem)]">{doc.title}</h1>
+          <h1 className="display mt-3 max-w-3xl text-[clamp(1.72rem,5.5vw,3.12rem)]">{doc.title}</h1>
           {doc.description && (
             <p className="mt-6 max-w-2xl text-[1rem] leading-relaxed text-muted">{doc.description}</p>
           )}

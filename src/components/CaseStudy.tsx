@@ -48,7 +48,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
       nu are ce cauta nimic in spatele lui.
     */
     <div
-      className="fixed inset-0 z-[100] overflow-y-auto bg-bg"
+      className="case-in fixed inset-0 z-[100] overflow-y-auto bg-bg"
       role="dialog"
       aria-modal="true"
       aria-label={`Case study ${project.title}`}
@@ -63,33 +63,33 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
           <button
             onClick={() => step(-1)}
             aria-label="Proiectul anterior"
-            className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-black"
+            className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-bg"
           >
             ←
           </button>
           <button
             onClick={() => step(1)}
             aria-label="Proiectul următor"
-            className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-black"
+            className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-bg"
           >
             →
           </button>
           <button
             onClick={onClose}
             aria-label="Închide"
-            className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-black"
+            className="grid size-10 place-items-center border border-line text-white transition-colors hover:bg-white hover:text-bg"
           >
             ✕
           </button>
         </div>
       </div>
 
-      <div className="shell py-12">
+      <div key={project.id} className="case-swap shell py-12">
         {/* titlu */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line-soft pb-6">
           <div>
             <span className="eyebrow">{project.categoryLabel}</span>
-            <h2 className="display mt-2 text-[clamp(2.4rem,6vw,4.6rem)]">{project.title}</h2>
+            <h2 className="display mt-2 text-[clamp(1.87rem,6vw,3.59rem)]">{project.title}</h2>
           </div>
           {project.liveUrl && (
             <a
@@ -125,7 +125,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
         {/* poveste + ce am construit */}
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
           <div>
-            <h3 className="eyebrow mb-4">Contextul</h3>
+            <h3 className="eyebrow mb-4">Povestea</h3>
             <p className="display text-[1.35rem] leading-snug text-white">{project.tagline}</p>
             <p className="mt-5 text-[0.95rem] leading-relaxed text-muted">{project.fullStory}</p>
 
@@ -142,7 +142,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
           </div>
 
           <div>
-            <h3 className="eyebrow mb-4">Ce am construit</h3>
+            <h3 className="eyebrow mb-4">Ce are înăuntru</h3>
             <ul>
               {project.features.map((f) => (
                 <li
@@ -154,7 +154,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
               ))}
             </ul>
 
-            <h3 className="eyebrow mb-3 mt-9">Stack</h3>
+            <h3 className="eyebrow mb-3 mt-9">Cu ce l-am făcut</h3>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               {project.tags.map((t) => (
                 <span key={t} className="text-[0.78rem] font-semibold uppercase tracking-wider2 text-muted">
@@ -163,7 +163,7 @@ export const CaseStudy: React.FC<Props> = ({ project, onChange, onClose }) => {
               ))}
             </div>
 
-            <h3 className="eyebrow mb-3 mt-9">Paletă</h3>
+            <h3 className="eyebrow mb-3 mt-9">Culorile</h3>
             <div className="flex gap-2">
               {project.paletteSwatches.map((c) => (
                 <div key={c} className="h-12 flex-1 border border-line" style={{ background: c }} title={c} />

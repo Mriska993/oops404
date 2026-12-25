@@ -23,13 +23,13 @@ export const BlogIndex: React.FC = () => {
       <section className="py-20 sm:py-24">
         <div className="shell">
           <span className="eyebrow">Blog</span>
-          <h1 className="display mt-3 max-w-3xl text-[clamp(2.4rem,6vw,4.6rem)]">
-            Cum lucrăm, <em>pe bune</em>.
+          <h1 className="display mt-3 max-w-3xl text-[clamp(1.87rem,6vw,3.59rem)]">
+            Despre cum lucrăm, <em>fără perdea</em>.
           </h1>
           <p className="mt-6 max-w-2xl text-[0.98rem] leading-relaxed text-muted">
-            Scriem despre ce ne întreabă clienții oricum: cât costă, cât durează, de ce contează
-            viteza și când nu ai nevoie de noi. Fără limbaj de agenție și fără articole scrise ca să
-            existe articole.
+            Scriem despre ce ne întreabă oamenii oricum: cât costă, cât durează, de ce contează viteza
+            și când nu ai nevoie de noi. Fără jargon de agenție și fără articole făcute doar ca să
+            existe un articol.
           </p>
 
           {TAGS.length > 0 && (
@@ -64,7 +64,7 @@ export const BlogIndex: React.FC = () => {
                 <span className="meta">{formatDate(post.date)}</span>
 
                 <span className="min-w-0">
-                  <span className="display block text-[1.7rem] leading-tight text-white sm:text-[2.2rem]">
+                  <span className="display block text-[1.35rem] leading-tight text-white sm:text-[1.75rem]">
                     {post.title}
                   </span>
                   <span className="mt-3 block max-w-2xl text-[0.9rem] leading-relaxed text-muted">

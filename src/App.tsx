@@ -6,6 +6,9 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
 import { TerminalModal } from './components/Terminal';
+import { ThemeCord } from './components/fx/ThemeCord';
+import { RouteCurtain } from './components/fx/RouteCurtain';
+import { ScrollProgress } from './components/fx/ScrollProgress';
 
 import { Home } from './pages/Home';
 import { BlogIndex } from './pages/BlogIndex';
@@ -16,7 +19,7 @@ import { NotFound } from './pages/NotFound';
 import { LEGAL_DOCS } from './lib/legal';
 import { useHead } from './lib/head';
 import { initConsimtamant, trimitePagina } from './lib/consent';
-import { useKonami, useRevealObserver } from './utils/hooks';
+import { useKonami, usePointerFx, useRevealObserver } from './utils/hooks';
 
 /**
  * Derularea la schimbarea rutei.
@@ -48,6 +51,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [terminal, setTerminal] = useState(false);
 
   useRevealObserver();
+  usePointerFx();
   useKonami(useCallback(() => setTerminal(true), []));
   useHead(pathname);
 
@@ -63,10 +67,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <>
       <Cursor />
+      <ScrollProgress />
+      <ThemeCord />
+      <RouteCurtain />
 
       <a
         href="#continut"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-bg"
       >
         Sari la conținut
       </a>

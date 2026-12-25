@@ -13,7 +13,7 @@ import { LatestPosts } from '../components/LatestPosts';
 
 import { Project } from '../types';
 
-/** Pagina principală: exact ce era înainte în `App`, plus un capăt de pod către blog. */
+/** Pagina principală: one-pager-ul. */
 export const Home: React.FC = () => {
   const [selected, setSelected] = useState<Project | null>(null);
 

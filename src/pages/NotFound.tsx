@@ -8,13 +8,13 @@ export const NotFound: React.FC = () => (
     <div className="shell">
       <span className="eyebrow">Eroare 404</span>
 
-      <h1 className="display mt-4 text-[clamp(3rem,12vw,8rem)] leading-none">
+      <h1 className="display glitch mt-4 text-[clamp(3rem,12vw,8rem)] leading-none">
         Nu <em>există</em>.
       </h1>
 
       <p className="mt-8 max-w-xl text-[1rem] leading-relaxed text-muted">
-        Adresa asta nu duce nicăieri. Ori s-a schimbat, ori a fost scrisă greșit, ori am stricat noi
-        ceva — a treia variantă e cea mai probabilă și ne-ar prinde bine să aflăm.
+        Adresa asta nu duce nicăieri. Ori s-a schimbat, ori e scrisă greșit, ori am stricat noi
+        ceva. Pe a treia o bănuim cel mai tare și ne-ar ajuta să ne spui.
       </p>
 
       <div className="mt-12 flex flex-wrap gap-3">
@@ -28,7 +28,7 @@ export const NotFound: React.FC = () => (
 
       {POSTS.length > 0 && (
         <div className="mt-16 border-t border-line-soft pt-8">
-          <h2 className="meta mb-5">Cât ești aici</h2>
+          <h2 className="meta mb-5">Cât ești aici, citește ceva</h2>
           <ul className="space-y-3">
             {POSTS.slice(0, 3).map((post) => (
               <li key={post.slug}>

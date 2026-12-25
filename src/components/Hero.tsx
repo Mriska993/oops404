@@ -3,7 +3,7 @@ import { SITE } from '../data/site';
 import { TEAM_MEMBERS } from '../data/portfolioData';
 
 export const Hero: React.FC = () => (
-  <section id="top" className="pb-24 pt-14 sm:pt-20">
+  <section id="top" className="pb-16 pt-14 sm:pt-20">
     <div className="shell">
       {/* meta row */}
       <div className="reveal mb-7 flex flex-wrap justify-between gap-3">
@@ -12,21 +12,30 @@ export const Hero: React.FC = () => (
       </div>
 
       {/* titlu */}
-      <h1 className="reveal display mb-8 max-w-5xl text-[clamp(2.3rem,6vw,5.1rem)]">
-        Facem site-uri și aplicații pe care oamenii <em className="whitespace-nowrap">le simt</em>,
-        nu doar le văd.
+      <h1 className="reveal display mb-8 max-w-5xl text-[clamp(1.79rem,6vw,3.98rem)]">
+        Ordinary <em>Not Found.</em>
       </h1>
 
       {/* subtitlu + slogan, pe două coloane ca într-o revistă */}
       <div className="reveal rule-gilt mb-12 grid gap-8 pt-7 md:grid-cols-[1.4fr_1fr]">
-        <p className="max-w-2xl text-[0.98rem] leading-relaxed text-muted">
-          Un site bun se simte, nu doar se vede: se încarcă repede, găsești ce cauți fără să te
-          chinui, iar la final îți vine să le scrii oamenilor care l-au făcut.{' '}
-          <span className="text-white">
-            Pentru asta lucrăm, în fiecare proiect. Suntem doi, scriem tot codul cu mâna noastră, iar
-            când ne scrii, îți răspunde unul dintre noi.
-          </span>
-        </p>
+        <div>
+          <p className="max-w-2xl text-[0.98rem] leading-relaxed text-muted">
+            Internetul e plin de site-uri făcute pe aceleași teme, cu aceleași idei reciclate. Noi nu mai
+            adăugăm unul. Ne interesează ce iese când creativitatea și tehnologia nu mai respectă
+            regulile, iar de obicei, cumva, merge.{' '}
+            <span className="text-white">
+              Ana-Maria desenează, George strică și repară, amândoi scriem codul.
+            </span>
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#work" className="btn btn--ember">
+              Explorează proiectele
+            </a>
+            <a href="#contact" className="btn">
+              Hai să discutăm
+            </a>
+          </div>
+        </div>
 
         <div className="md:text-right">
           <span className="eyebrow block">Motto</span>

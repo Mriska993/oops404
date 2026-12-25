@@ -11,9 +11,9 @@ export const LatestPosts: React.FC = () => {
     <section id="blog" className="scroll-mt-20 border-t border-line-soft py-24 sm:py-28">
       <div className="shell">
         <div className="reveal mb-10 flex flex-wrap items-baseline justify-between gap-4 border-b border-line-soft pb-5">
-          <span className="eyebrow">De pe blog</span>
+          <span className="eyebrow">Ce mai scriem</span>
           <Link to="/blog" className="link-draw text-[0.72rem] font-bold uppercase tracking-wider2">
-            Toate articolele ↗
+            Tot blogul ↗
           </Link>
         </div>
 
@@ -29,7 +29,7 @@ export const LatestPosts: React.FC = () => {
               <span className="meta">{formatDate(post.date).replace(/ \d{4}$/, '')}</span>
 
               <span className="min-w-0">
-                <span className="display block text-[1.5rem] leading-tight text-white sm:text-[1.9rem]">
+                <span className="display block text-[1.2rem] leading-tight text-white sm:text-[1.5rem]">
                   {post.title}
                 </span>
                 <span className="mt-2 block max-w-2xl text-[0.88rem] leading-relaxed text-muted">

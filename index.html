@@ -7,6 +7,26 @@
     <link rel="icon" type="image/png" href="/brand/favicon.png" />
 
     <meta name="theme-color" content="#0E0E11" />
+    <!--
+      Tema aleasă din sfoara din dreapta (src/lib/theme.ts), pusă ÎNAINTE de prima
+      pictare. Paginile vin prerandate: fără asta, cine a ales light ar vedea întâi
+      pagina întunecată și apoi o clipire. Implicit rămâne dark.
+    -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('oops404-tema');
+          if (t !== 'light' && t !== 'dark') return;
+          var r = document.documentElement;
+          r.setAttribute('data-theme', t);
+          r.style.colorScheme = t;
+          if (t === 'light') {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#F4F2ED');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="author" content="OOPS404 — Badea Ana-Maria și Done George" />
     <!-- unde suntem: România, lucrăm remote -->
     <meta name="geo.region" content="RO" />

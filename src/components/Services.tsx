@@ -5,21 +5,28 @@ import { SERVICES_DATA } from '../data/portfolioData';
 export const Services: React.FC = () => (
   <section id="services" className="scroll-mt-20 border-t border-line-soft bg-alt py-24 sm:py-28">
     <div className="shell">
-      <div className="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="eyebrow">Ce facem</h2>
-        <p className="max-w-md text-[0.88rem] text-muted">
-          Nu facem de toate pentru toți, facem patru lucruri și le facem până la capăt, cu grijă la
-          detaliile pe care nimeni nu le cere, dar pe care toată lumea le simte.
+      <div className="reveal mb-12 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
+        <div>
+          <span className="eyebrow">Ce facem</span>
+          <h2 className="display mt-3 text-[clamp(1.72rem,5.4vw,3.12rem)]">
+            Beyond the
+            <br />
+            <em>Interface.</em>
+          </h2>
+        </div>
+        <p className="text-[0.95rem] leading-relaxed text-muted">
+          De la identitate vizuală și dezvoltare web până la aplicații complexe, animații 3D și
+          experiențe interactive, construim soluții adaptate fiecărui proiect.
         </p>
       </div>
 
       <div className="border-t border-line-soft">
         {SERVICES_DATA.map((s, i) => (
-          <div key={s.id} className="row reveal group" style={{ transitionDelay: `${i * 70}ms` }}>
+          <div key={s.id} className="row reveal group" data-spot style={{ transitionDelay: `${i * 70}ms` }}>
             <span className="meta gilt">{s.number}</span>
 
             <div>
-              <h3 className="display text-[1.6rem] leading-tight text-white sm:text-[1.9rem]">
+              <h3 className="display text-[1.3rem] leading-tight text-white sm:text-[1.5rem]">
                 {s.title}
               </h3>
               <p className="display italic mt-2 text-[1.05rem] leading-snug text-muted">{s.tagline}</p>

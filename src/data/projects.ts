@@ -13,16 +13,16 @@ export const PROJECTS_DATA: Project[] = [
     categoryLabel: 'Creative OS / SaaS',
     tagline: 'Build beyond limits.',
     description:
-      'Creative Operating System care transformă o singură idee în branduri, site-uri și campanii. Workspace complet: proiecte, brand kit, generare de conținut și librărie de template-uri.',
+      'Un loc de lucru pentru creativi: pornești de la o idee și ajungi la brand, site și campanie fără să schimbi aplicația. Are proiecte, brand kit, unelte AI pentru conținut și o bibliotecă de template-uri.',
     fullStory:
-      'Produs propriu, lansat. Landing de prezentare plus aplicația din spate: workspace cu proiecte recente, brand kit derivat din identitate, unelte AI de conținut, librărie de template-uri, analytics și export în SVG, PNG și PDF.',
+      'Produsul nostru, deja lansat. În față e landingul de prezentare, în spate aplicația propriu-zisă: proiectele recente, un brand kit care se trage singur din identitatea proiectului, unelte AI pentru texte și vizualuri, template-uri, statistici și export în SVG, PNG și PDF.',
     year: '2026',
     tags: ['Workspace', 'Brand Kit', 'AI Content', 'Templates', 'Analytics', 'Export SVG/PNG/PDF'],
     features: [
-      'Workspace cu proiecte recente și status de sistem',
-      'Brand Kit derivat din identitatea proiectului',
-      'Unelte AI pentru generare de conținut',
-      'Librărie de template-uri și export SVG / PNG / PDF',
+      'Proiectele recente și starea lor, dintr-o privire',
+      'Brand kit generat din identitatea proiectului',
+      'Unelte AI care scriu și desenează conținut',
+      'Template-uri gata de folosit și export SVG / PNG / PDF',
     ],
     // Archivo = titluri mari/hero, Geist = interfata, Geist Mono = numere si etichete.
     // Accente: Instrument Serif (editorial), Allura (o singura linie, in subsol).
@@ -44,16 +44,16 @@ export const PROJECTS_DATA: Project[] = [
     tagline:
       'Multidisciplinary designer working where 3D & architectural visualization meets graphic design & branding.',
     description:
-      'Portofoliul personal al Anei-Maria, ca designer multidisciplinar care lucrează la intersecția dintre vizualizare 3D și arhitecturală și design grafic și branding.',
+      'Portofoliul Anei-Maria, designerul care lucrează acolo unde randările 3D și arhitectura se întâlnesc cu designul grafic și brandingul.',
     fullStory:
-      'Construit în jurul lucrărilor proprii: tipografie editorială cu serif de display și variantă outline, contrast puternic pe fundal închis și un accent coral care conduce ochiul. Structura: About, Services, Work și un CTA direct de contact.',
+      'L-am construit în jurul lucrărilor ei: titluri mari, cu un serif de afiș și variante outline, mult contrast pe fundal închis și un coral care îți duce ochiul unde trebuie. Are patru părți: despre, servicii, lucrări și un buton de contact direct.',
     year: '2026',
     tags: ['Portofoliu', '3D & Arch Viz', 'Branding', 'Graphic Design', 'Editorial UI'],
     features: [
-      'Tipografie editorială cu serif de display și variantă outline',
-      'Galerie de lucrări 3D și vizualizări arhitecturale',
-      'Secțiuni About / Services / Work',
-      'Badge de disponibilitate și contact direct',
+      'Tipografie de revistă, cu serif mare și variantă outline',
+      'Galerie de randări 3D și vizualizări de arhitectură',
+      'Despre, Servicii și Lucrări, fără nimic în plus',
+      'Semn de disponibilitate și contact direct',
     ],
     // Runiga = titluri hero/proiecte, Space Grotesk = titluri secundare + nav, Inter = body.
     // Accente: Nevera (etichete ALL-CAPS), Zaslia (logo), Priestacy (caligrafic, footer).
@@ -73,14 +73,14 @@ export const PROJECTS_DATA: Project[] = [
     categoryLabel: 'SaaS / Asistent AI pentru vânzări',
     tagline: 'Asistentul AI care răspunde clienților tăi automat, 24/7.',
     description:
-      'OmniChat preia conversațiile de pe site, WhatsApp și Facebook — fără să angajezi pe nimeni. Setup în 15 minute.',
+      'Un asistent AI care le răspunde clienților pe site, pe WhatsApp și pe Facebook, zi și noapte, fără să angajezi pe cineva. Îl pornești în 15 minute.',
     fullStory:
-      'Produs propriu, construit de la zero: landing de conversie plus aplicația din spate. Unifică trei canale de mesagerie, răspunde automat, are demo live și un program pilot cu număr limitat de locuri. Gândit pentru antreprenorii români.',
+      'Produsul nostru, făcut de la zero: landingul care vinde și aplicația din spate. Strânge conversațiile din trei canale într-un singur loc, răspunde singur, are un demo live și un program pilot cu locuri puține. L-am gândit pentru antreprenorii din România.',
     tags: ['Asistent AI', 'WhatsApp', 'Facebook', 'Live Chat', 'Onboarding', 'Billing'],
     features: [
-      'Unifică site, WhatsApp și Facebook într-o singură căsuță',
-      'Răspunsuri automate, non-stop',
-      'Setup complet în 15 minute',
+      'Site, WhatsApp și Facebook într-o singură căsuță',
+      'Răspunde singur, inclusiv la trei noaptea',
+      'Gata de folosit în 15 minute',
       'Demo live și program pilot pentru primii clienți',
     ],
     // Cifrele afișate chiar pe site-ul produsului.
@@ -105,15 +105,15 @@ export const PROJECTS_DATA: Project[] = [
     categoryLabel: 'SaaS / WMS pentru eCommerce',
     tagline: 'Software WMS pentru eCommerce. Depozitul tău, sub control total.',
     description:
-      'Primești comenzile, le pickezi cu scanner-ul fără greșeli, generezi AWB-ul automat la Sameday și GLS și știi în orice clipă ce stoc ai. Totul într-o singură platformă.',
+      'Primești comenzile, le culegi cu scannerul fără greșeli, AWB-ul pentru Sameday și GLS se face singur și știi oricând ce ai pe stoc. Toate dintr-o singură platformă.',
     fullStory:
-      'Produs propriu, WMS gândit pentru eCommerce-ul din România. Panou de comenzi cu stări (nouă, în picking, ambalată, expediată), picking cu scanner, generare automată de AWB către Sameday și GLS și stoc în timp real.',
+      'Produsul nostru, un WMS pentru magazinele online din România. Fiecare comandă trece prin stări clare (nouă, în picking, ambalată, expediată), picking-ul se face cu scannerul, AWB-ul pleacă automat la Sameday sau GLS, iar stocul se actualizează pe loc.',
     tags: ['WMS', 'Picking cu scanner', 'AWB Sameday & GLS', 'Stoc real-time', 'Dashboard'],
     features: [
       'Panou de comenzi cu stări: nouă, în picking, ambalată, expediată',
-      'Picking cu scanner, fără greșeli',
-      'Generare automată de AWB la Sameday și GLS',
-      'Stoc în timp real, într-o singură platformă',
+      'Picking cu scannerul, fără produse încurcate',
+      'AWB generat automat pentru Sameday și GLS',
+      'Stocul la zi, în timp real',
     ],
     metrics: [
       { label: 'Generare AWB', value: '1,2 s' },
@@ -136,9 +136,9 @@ export const PROJECTS_DATA: Project[] = [
     categoryLabel: 'Carnet de sănătate pentru animale',
     tagline: 'Pentru că ei nu pot vorbi, dar ne iubesc necondiționat.',
     description:
-      'Carnetul de sănătate al câinelui sau pisicii tale, ținut de tine: vaccinuri, deparazitări, greutate, documente și o pagină de urgență pe care orice veterinar o deschide de pe un cod QR. Gratuit, fără reclame, în română.',
+      'Carnetul de sănătate al câinelui sau al pisicii tale, la tine în telefon: vaccinuri, deparazitări, greutate, documente și o pagină de urgență pe care orice veterinar o deschide scanând un cod QR. Gratuit, fără reclame, în română.',
     fullStory:
-      'Produs propriu, în beta. Vaccinurile și deparazitările au dată de expirare și reminder pe email cu două săptămâni înainte; greutatea se vede în grafic; analizele, rețetele și biletele de externare se țin fotografiate sau ca PDF. Pagina de urgență stă pe zgardă, sub un cod QR: se deschide fără cont și fără aplicație, cu ce trebuie să vadă un veterinar în primele 30 de secunde — microcip, grupă sanguină, alergii, tratament în curs. Gândit și pentru clinici și pentru donatori de sânge.',
+      'Proiectul nostru, acum în beta. Vaccinurile și deparazitările au dată de expirare, iar cu două săptămâni înainte primești un email. Greutatea apare într-un grafic. Analizele, rețetele și biletele de externare stau fotografiate sau în PDF. Pagina de urgență e pe zgardă, sub un cod QR: se deschide fără cont și fără aplicație și arată ce trebuie să știe un veterinar în primele 30 de secunde (microcip, grupă de sânge, alergii, tratament în curs). E gândit și pentru clinici, și pentru donatorii de sânge.',
     year: '2026',
     tags: ['Carnet de sănătate', 'Vaccinuri', 'Deparazitări', 'Pagină de urgență QR', 'Documente', 'Blog'],
     features: [
@@ -170,9 +170,9 @@ export const PROJECTS_DATA: Project[] = [
     categoryLabel: 'SaaS / Comenzi la masă pentru HoReCa',
     tagline: 'O masă bună începe cu un „imediat”.',
     description:
-      'notata leagă masa, clientul, ospătarul și bucătăria într-un singur flux. Clientul scanează codul QR de pe masă, comandă din browser — fără să instaleze nimic — iar comanda ajunge direct pe ecranul bucătăriei.',
+      'notata pune masa, clientul, ospătarul și bucătăria pe același fir. Clientul scanează codul QR de pe masă și comandă din browser, fără să instaleze nimic, iar comanda apare direct pe ecranul din bucătărie.',
     fullStory:
-      'Produs propriu: sistem românesc de comandă la masă prin cod QR pentru restaurante, pizzerii și terase. O comandă trece prin trei ecrane sincronizate — telefonul clientului, ecranul bucătăriei și harta meselor a ospătarului — plus un panou de administrare cu meniu foto, mese și rapoarte. Nu se leagă la casa de marcat și nu cere hardware de cumpărat: plata și bonul fiscal rămân la ospătar. Lansat cu un program pilot în care localurile intră fără cost, cu meniul și QR-urile configurate de noi.',
+      'Produsul nostru: comandă la masă prin cod QR, pentru restaurante, pizzerii și terase din România. O comandă trece prin trei ecrane sincronizate (telefonul clientului, ecranul bucătăriei și harta meselor de la ospătar), plus un panou de administrare cu meniu cu poze, mese și rapoarte. Nu se leagă la casa de marcat și nu trebuie să cumperi nimic: plata și bonul rămân la ospătar. Localurile din programul pilot intră gratis, iar meniul și codurile QR le configurăm noi.',
     tags: ['Comandă prin QR', 'Meniu digital', 'KDS bucătărie', 'Harta meselor', 'Rapoarte', 'HoReCa'],
     features: [
       'Meniu digital cu fotografii, opțiuni, alergeni și preferințe („fără ceapă”)',

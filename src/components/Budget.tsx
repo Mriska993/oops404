@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ESTIMATOR_PROJECT_TYPES, ESTIMATOR_ADDONS } from '../data/portfolioData';
 import { whatsappLink } from '../data/site';
+import { useAnimatedNumber } from '../utils/hooks';
 
 const fmt = (n: number) => new Intl.NumberFormat('ro-RO').format(Math.round(n));
 
@@ -23,11 +24,14 @@ export const Budget: React.FC = () => {
     };
   }, [type, addons]);
 
+  const minAnim = useAnimatedNumber(result?.min ?? 0);
+  const maxAnim = useAnimatedNumber(result?.max ?? 0);
+
   const toggle = (id: string) =>
     setAddons((prev) => (prev.includes(id) ? prev.filter((a) => a !== id) : [...prev, id]));
 
   const message = type
-    ? `Salut Oops404! Am folosit calculatorul de pe site.\n\nTip proiect: ${type.label}\n${
+    ? `Salut Oops404! Am încercat calculatorul de pe site.\n\nTip proiect: ${type.label}\n${
         addons.length
           ? `Extra: ${ESTIMATOR_ADDONS.filter((a) => addons.includes(a.id))
               .map((a) => a.label)
@@ -42,15 +46,15 @@ export const Budget: React.FC = () => {
         <div className="reveal mb-12 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
           <div>
             <span className="eyebrow">Buget</span>
-            <h2 className="display mt-3 text-[clamp(2.2rem,5.4vw,4rem)]">
-              Cât costă, pe scurt și
+            <h2 className="display mt-3 text-[clamp(1.72rem,5.4vw,3.12rem)]">
+              Cât costă? Poți afla
               <br />
               <em>fără să ne suni.</em>
             </h2>
           </div>
           <p className="text-[0.95rem] leading-relaxed text-muted">
-            Bifează ce ai nevoie și vezi pe loc un interval real, care nu e o ofertă, ci un punct de
-            plecare cinstit, iar calculul se face în browserul tău, fără ca nimic să plece nicăieri.
+            Bifează ce vrei și vezi pe loc un interval. Nu e o ofertă, e un punct de plecare sincer.
+            Calculul se face în browserul tău, nu trimitem nimic nicăieri.
           </p>
         </div>
 
@@ -105,7 +109,7 @@ export const Budget: React.FC = () => {
                     }`}
                   >
                     <span
-                      className={`grid size-3.5 shrink-0 place-items-center border text-[8px] text-black transition-colors ${
+                      className={`grid size-3.5 shrink-0 place-items-center border text-[8px] text-bg transition-colors ${
                         on ? 'border-white bg-white' : 'border-white/30'
                       }`}
                     >
@@ -128,8 +132,8 @@ export const Budget: React.FC = () => {
 
               {result ? (
                 <>
-                  <div className="display mt-4 text-[clamp(2.2rem,6vw,3.2rem)] leading-none text-white">
-                    {fmt(result.min)}–{fmt(result.max)}
+                  <div className="display mt-4 text-[clamp(1.72rem,6vw,2.5rem)] leading-none text-white">
+                    {fmt(minAnim)}–{fmt(maxAnim)}
                     <span className="ml-2 text-[0.45em] align-middle">EUR</span>
                   </div>
                   <div className="meta mt-3">
@@ -154,7 +158,7 @@ export const Budget: React.FC = () => {
                 </>
               ) : (
                 <p className="display italic mt-4 text-[1.4rem] leading-snug text-muted">
-                  Alege un tip de proiect și cifrele apar aici.
+                  Alege ce vrei să construim și apar cifrele.
                 </p>
               )}
 
@@ -167,7 +171,7 @@ export const Budget: React.FC = () => {
                 Trimite pe WhatsApp
               </a>
 
-              <p className="meta mt-4 text-center">Fără obligații · răspundem în aceeași zi, ca oamenii</p>
+              <p className="meta mt-4 text-center">Fără obligații · răspundem în aceeași zi</p>
             </div>
           </aside>
         </div>

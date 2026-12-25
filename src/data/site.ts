@@ -9,7 +9,7 @@ export const SITE = {
   slogan: 'No clue, but somehow it works.',
   tagline: 'Web & App Development',
   volume: 'Volumul 2026',
-  availability: 'Disponibili · 2 sloturi',
+  availability: 'Liberi pentru 2 proiecte',
 
   // redirecționată către căsuțele celor doi
   email: 'contact@oops404.ro',

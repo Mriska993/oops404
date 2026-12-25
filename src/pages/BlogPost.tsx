@@ -54,7 +54,7 @@ export const BlogPost: React.FC = () => {
               ← Blog
             </Link>
 
-            <h1 className="display mt-6 max-w-4xl text-[clamp(2.2rem,5.5vw,4.2rem)]">{post.title}</h1>
+            <h1 className="display mt-6 max-w-4xl text-[clamp(1.72rem,5.5vw,3.28rem)]">{post.title}</h1>
 
             <p className="mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-muted">
               {post.description}
@@ -127,8 +127,7 @@ export const BlogPost: React.FC = () => {
       <section className="border-t border-line-soft bg-alt py-16">
         <div className="shell flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[0.95rem] leading-relaxed text-muted">
-            Ai o întrebare la care articolul nu răspunde? Scrie-ne — răspundem noi, nu un formular
-            automat.
+            Ți-a rămas o întrebare după articol? Scrie-ne. Răspundem noi, nu un formular automat.
           </p>
           <a href={`mailto:${SITE.email}`} className="btn btn--ember shrink-0">
             Scrie-ne

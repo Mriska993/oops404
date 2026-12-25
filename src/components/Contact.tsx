@@ -31,7 +31,7 @@ export const Contact: React.FC = () => {
       {/* FAQ */}
       <section id="faq" className="scroll-mt-20 border-t border-line-soft py-24 sm:py-28">
         <div className="shell">
-          <h2 className="reveal eyebrow mb-10">Întrebări frecvente</h2>
+          <h2 className="reveal eyebrow mb-10">Ce ne întreabă lumea</h2>
 
           <div className="border-t border-line-soft">
             {FAQ_DATA.map((item) => {
@@ -45,7 +45,7 @@ export const Contact: React.FC = () => {
                   >
                     <span className="meta hidden w-28 shrink-0 pt-2 sm:block">{item.tag}</span>
                     <span
-                      className={`display flex-1 text-[1.35rem] leading-tight transition-colors sm:text-[1.7rem] ${
+                      className={`display flex-1 text-[1.1rem] leading-tight transition-colors sm:text-[1.4rem] ${
                         isOpen ? 'text-white' : 'text-white/75'
                       }`}
                     >
@@ -83,15 +83,16 @@ export const Contact: React.FC = () => {
           <div className="reveal grid gap-14 lg:grid-cols-[1fr_1fr]">
             <div>
               <span className="eyebrow">Hai să vorbim</span>
-              <h2 className="display mt-3 text-[clamp(2.2rem,5.4vw,4rem)]">
-                Spune-ne ce ai în cap.
+              <h2 className="display mt-3 text-[clamp(1.72rem,5.4vw,3.12rem)]">
+                Let&apos;s Build Something
                 <br />
-                <em>Restul rezolvăm noi.</em>
+                <em>Unexpected.</em>
               </h2>
               <p className="mt-6 max-w-md text-[0.95rem] leading-relaxed text-muted">
-                Nu-ți trebuie un brief. Scrie-ne cum i-ai povesti unui prieten: ce faci, ce te
-                deranjează la ce ai acum și două site-uri care îți plac.{' '}
-                <span className="text-white">De aici ne descurcăm noi.</span>
+                Ai o idee ambițioasă? Hai să o transformăm în ceva memorabil.{' '}
+                <span className="text-white">
+                  Nu ai nevoie de brief: scrie cum i-ai povesti unui prieten.
+                </span>
               </p>
 
               <div className="mt-10 border-t border-line-soft">
@@ -121,7 +122,7 @@ export const Contact: React.FC = () => {
               <div className="grid gap-7 sm:grid-cols-2">
                 <div>
                   <label htmlFor="c-name" className="meta mb-1 block">
-                    Cum te cheamă
+                    Cum te cheamă?
                   </label>
                   <input
                     id="c-name"
@@ -134,7 +135,7 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <label htmlFor="c-contact" className="meta mb-1 block">
-                    Email sau telefon
+                    Cum te găsim? (email sau telefon)
                   </label>
                   <input
                     id="c-contact"
@@ -148,7 +149,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <div>
-                <span className="meta mb-3 block">Buget aproximativ</span>
+                <span className="meta mb-3 block">Cam ce buget ai în minte?</span>
                 <div className="flex flex-wrap gap-x-6 gap-y-2">
                   {BUDGETS.map((b) => (
                     <button
@@ -165,7 +166,7 @@ export const Contact: React.FC = () => {
 
               <div>
                 <label htmlFor="c-brief" className="meta mb-1 block">
-                  Ce vrei să construim
+                  Ce vrei să construim?
                 </label>
                 <textarea
                   id="c-brief"
@@ -179,7 +180,7 @@ export const Contact: React.FC = () => {
 
               <div className="flex flex-wrap gap-3">
                 <button type="submit" className="btn btn--ember w-full sm:w-auto sm:flex-1">
-                  Trimite pe email
+                  Începe un proiect
                 </button>
                 <button
                   type="button"
@@ -189,14 +190,14 @@ export const Contact: React.FC = () => {
                   }}
                   className="btn w-full sm:w-auto"
                 >
-                  Sau pe WhatsApp
+                  Mai bine pe WhatsApp
                 </button>
               </div>
 
               <p className="meta">
-                {sent === 'mail' && 'Se deschide aplicația ta de email cu mesajul completat.'}
-                {sent === 'wa' && 'Se deschide WhatsApp cu mesajul completat.'}
-                {!sent && 'Răspundem în aceeași zi. De obicei în câteva ore.'}
+                {sent === 'mail' && 'Ți se deschide emailul cu mesajul deja scris. Mai rămâne să apeși Trimite.'}
+                {sent === 'wa' && 'Ți se deschide WhatsApp cu mesajul deja scris. Mai rămâne să apeși Trimite.'}
+                {!sent && 'Răspundem în aceeași zi, de obicei în câteva ore.'}
               </p>
 
               {/*
@@ -205,12 +206,11 @@ export const Contact: React.FC = () => {
                 avantaj real de spus: formularul nu trimite nimic către un server.
               */}
               <p className="text-[0.78rem] leading-relaxed text-dim">
-                Formularul nu trimite nimic către noi: deschide aplicația ta de email — sau
-                WhatsApp, prin care mesajul trece pe la Meta — cu textul deja completat, iar tu
-                decizi dacă îl trimiți. Ce ne scrii folosim doar ca să-ți răspundem și, dacă mergem
-                mai departe, ca să pregătim o ofertă.{' '}
+                Formularul nu trimite nimic singur. Îți deschide emailul sau WhatsApp (care trece prin
+                Meta) cu textul deja scris, iar tu decizi dacă îl trimiți. Ce ne scrii folosim doar ca
+                să-ți răspundem și, dacă mergem mai departe, să-ți facem o ofertă.{' '}
                 <Link to="/confidentialitate" className="link-draw text-muted">
-                  Cum tratăm datele
+                  Ce facem cu datele tale
                 </Link>
                 .
               </p>

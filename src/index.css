@@ -14,31 +14,34 @@
    grayscale care se colorează la hover. Logoul în sine e imaginea din public/brand, 1:1.
    ========================================================= */
 
-:root {
+/* ---------- TEMA ----------
+   Două teme, aceeași paletă. Dark e identitatea de bază; light e aceeași
+   pagină întoarsă pe hârtie, cu gradientul originalului de pe „Oops"
+   (cărbune → cărămiziu → ember). Se schimbă din sfoara din dreapta
+   (ThemeCord.tsx); alegerea se ține minte în localStorage și se pune pe
+   <html data-theme> înainte de prima pictare, din scriptul din index.html.
+
+   Variabilele `--c-*` țin doar canalele RGB, pentru Tailwind (`bg-bg/85`).
+   Cele fără `c-` sunt culorile întregi, pentru CSS-ul de aici.
+*/
+:root,
+:root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #0E0E11;
-  --alt: #16161A;
-  --surface: #1C1C21;
-  --paper: #F4F2ED;
-  --white: #FAFAFA;
-  --muted: #8E8E99;
+  --c-bg: 14 14 17;
+  --c-alt: 22 22 26;
+  --c-surface: 28 28 33;
+  --c-paper: 244 242 237;
+  --c-fg: 250 250 250;
+  --c-muted: 142 142 153;
   /* 5,3:1 pe fundal: etichetele mici trebuie să treacă de AA, nu doar să „se vadă" */
-  --dim: #8A8A95;
-  --line: rgba(255, 255, 255, 0.13);
-  --line-soft: rgba(255, 255, 255, 0.07);
+  --c-dim: 138 138 149;
+  --c-ink: 27 25 23;
 
   /* auriu, folosit rar: numerele secțiunilor și linia de sub titlul din hero */
   --gold: #D4B47A;
   --gold-soft: #F1DFB4;
   --gold-deep: #9C7A3C;
-
-  /* din logo */
-  --ember: #E4501F;
-  --ember-soft: #F0733F;
-  --r404: #EE2E24;
-  --rust: #7A4A35;
-  --ink: #1B1917;
 
   /* gradientul cuvântului accentuat (ca pe „Oops"): neutru → cald → ember */
   --em-a: #FAFAFA;
@@ -46,18 +49,121 @@
   --em-c: #E4501F;
   /* copia decalată de sub cuvânt, ca tiparul ieșit din registru din logo */
   --ghost: rgba(255, 255, 255, 0.16);
+
+  /* secțiunea „pe hârtie" (Proces) e mereu inversul paginii */
+  --p-muted: 114 112 109;
+  --p-dim: 118 116 113;
+  --p-em-a: #1B1917;
+  --p-em-b: #7A4A35;
+  --p-em-c: #E4501F;
+  --p-ghost: rgba(27, 25, 23, 0.16);
+
+  --scroll-thumb: #2A2A31;
+  --scroll-thumb-hover: #3E3E48;
 }
 
-/* Secțiunile pe hârtie folosesc exact gradientul originalului: cărbune → cărămiziu → ember. */
-.on-paper {
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --c-bg: 244 242 237;
+  --c-alt: 236 233 226;
+  --c-surface: 227 223 214;
+  --c-paper: 22 22 26;
+  --c-fg: 27 25 23;
+  /* ambele trec de AA pe hârtie (6:1 și 5,2:1) */
+  --c-muted: 95 91 85;
+  --c-dim: 104 99 92;
+  --c-ink: 244 242 237;
+
+  /* foița de aur, mai închisă: pe hârtie, varianta deschisă dispărea */
+  --gold: #A8843F;
+  --gold-soft: #C9A35E;
+  --gold-deep: #7A5A22;
+
   --em-a: #1B1917;
   --em-b: #7A4A35;
   --em-c: #E4501F;
   --ghost: rgba(27, 25, 23, 0.16);
-  --muted: rgba(27, 25, 23, 0.6);
-  --dim: rgba(27, 25, 23, 0.58);
-  --line: rgba(27, 25, 23, 0.18);
-  --line-soft: rgba(27, 25, 23, 0.14);
+
+  --p-muted: 160 158 157;
+  --p-dim: 152 150 150;
+  --p-em-a: #FAFAFA;
+  --p-em-b: #EFB496;
+  --p-em-c: #E4501F;
+  --p-ghost: rgba(255, 255, 255, 0.16);
+
+  --scroll-thumb: #CFCAC0;
+  --scroll-thumb-hover: #B9B3A7;
+}
+
+/* Pe hârtie: textul ia culoarea cernelii, fundalul pe a hârtiei. Pe light se
+   întâmplă invers, așa că secțiunea rămâne mereu contrastul paginii. */
+.on-paper {
+  --c-bg: var(--c-paper);
+  --c-fg: var(--c-ink);
+  --c-muted: var(--p-muted);
+  --c-dim: var(--p-dim);
+  --em-a: var(--p-em-a);
+  --em-b: var(--p-em-b);
+  --em-c: var(--p-em-c);
+  --ghost: var(--p-ghost);
+}
+
+/* Terminalul și alte ferestre care sunt „ecrane" rămân întunecate pe orice temă. */
+.force-dark {
+  color-scheme: dark;
+  --c-bg: 14 14 17;
+  --c-alt: 22 22 26;
+  --c-surface: 28 28 33;
+  --c-fg: 250 250 250;
+  --c-muted: 142 142 153;
+  --c-dim: 138 138 149;
+  --em-a: #FAFAFA;
+  --em-b: #EFB496;
+  --em-c: #E4501F;
+  --ghost: rgba(255, 255, 255, 0.16);
+}
+
+/* Culorile întregi. Se declară din nou pe fiecare element care schimbă
+   canalele: o variabilă se calculează acolo unde e scrisă, nu unde e folosită. */
+:root,
+.on-paper,
+.force-dark {
+  --bg: rgb(var(--c-bg));
+  --alt: rgb(var(--c-alt));
+  --surface: rgb(var(--c-surface));
+  --paper: rgb(var(--c-paper));
+  --white: rgb(var(--c-fg));
+  --muted: rgb(var(--c-muted));
+  --dim: rgb(var(--c-dim));
+  --ink: rgb(var(--c-ink));
+  --line: rgb(var(--c-fg) / 0.13);
+  --line-soft: rgb(var(--c-fg) / 0.07);
+}
+
+:root {
+  /* din logo — la fel pe ambele teme */
+  --ember: #E4501F;
+  --ember-soft: #F0733F;
+  --r404: #EE2E24;
+  --rust: #7A4A35;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* fără View Transitions (Firefox, Safari mai vechi): culorile curg, nu sar */
+.tema-tranzitie,
+.tema-tranzitie *,
+.tema-tranzitie *::before,
+.tema-tranzitie *::after {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
+}
+
+/* cu View Transitions: tema nouă se întinde ca un cerc din nodul sforii */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 * {
@@ -66,6 +172,12 @@
 
 html {
   scroll-behavior: smooth;
+  /* mărimea de bază: tot ce e scris în rem (texte și spații) pornește de aici.
+     16px e standardul browserului; 14px face tot site-ul cu ~12% mai mic. */
+  font-size: 14px;
+}
+@media (min-width: 1600px) {
+  html { font-size: 15px; }
 }
 
 body {
@@ -358,7 +470,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgb(var(--c-fg) / 0.15);
   transition: background 0.45s ease;
 }
 .frame__url {
@@ -367,7 +479,7 @@ body {
   overflow: hidden;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.32);
+  background: rgb(var(--c-bg) / 0.6);
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 600;
@@ -452,7 +564,7 @@ body {
     background: var(--ember);
   }
   .frame:hover .frame__url {
-    background: rgba(0, 0, 0, 0.5);
+    background: rgb(var(--c-bg) / 0.85);
     color: var(--white);
   }
   .frame__shot {
@@ -568,7 +680,7 @@ body {
   transition: background 0.35s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .row:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(var(--c-fg) / 0.03);
   padding-left: 12px;
   box-shadow: inset 2px 0 0 var(--ember);
 }
@@ -595,12 +707,12 @@ body {
 .btn:hover {
   background: var(--white);
   border-color: var(--white);
-  color: #000;
+  color: var(--bg);
 }
 .btn--solid {
   background: var(--white);
   border-color: var(--white);
-  color: #000;
+  color: var(--bg);
 }
 .btn--solid:hover {
   background: transparent;
@@ -616,12 +728,12 @@ body {
 .btn--ember:hover {
   background: var(--white);
   border-color: var(--white);
-  color: #000;
+  color: var(--bg);
 }
 /* varianta pentru secțiunea pe hârtie */
 .btn--ink {
-  border-color: rgba(0, 0, 0, 0.25);
-  color: #14140F;
+  border-color: rgb(var(--c-fg) / 0.25);
+  color: var(--white);
 }
 .btn--ink:hover {
   background: var(--ember);
@@ -678,8 +790,8 @@ body {
 /* ---------- SCROLLBAR ---------- */
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #2A2A31; }
-::-webkit-scrollbar-thumb:hover { background: #3E3E48; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
 
 /* ---------- A11Y ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -698,7 +810,7 @@ body {
 */
 .prose-editorial {
   max-width: 68ch;
-  color: rgba(250, 250, 250, 0.78);
+  color: rgb(var(--c-fg) / 0.8);
   font-size: 1.02rem;
   line-height: 1.78;
 }
@@ -843,7 +955,7 @@ body {
   padding: 0;
   background: none;
   border: 0;
-  color: rgba(250, 250, 250, 0.82);
+  color: rgb(var(--c-fg) / 0.85);
   font-size: inherit;
 }
 
@@ -864,3 +976,576 @@ body {
   color: var(--muted);
   font-size: 0.88rem;
 }
+
+/* =========================================================
+   EFECTE — ce face site-ul viu. Toate respectă `prefers-reduced-motion`.
+   ========================================================= */
+
+/* ---------- titlurile apar de sus în jos, printr-o mască moale ---------- */
+.reveal h1.display,
+.reveal h2.display,
+h1.display.reveal,
+h2.display.reveal {
+  -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 58%);
+  mask-image: linear-gradient(180deg, #000 42%, transparent 58%);
+  -webkit-mask-size: 100% 260%;
+  mask-size: 100% 260%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease),
+              -webkit-mask-position 1.5s var(--ease) 0.08s, mask-position 1.5s var(--ease) 0.08s;
+}
+.reveal.is-in h1.display,
+.reveal.is-in h2.display,
+h1.display.reveal.is-in,
+h2.display.reveal.is-in {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal h1.display, .reveal h2.display, h1.display.reveal, h2.display.reveal {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ---------- butoane magnetice ---------- */
+.btn,
+[data-magnetic] {
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.5s var(--ease);
+}
+
+/* ---------- lumina care urmărește cursorul pe card ---------- */
+[data-spot] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spot]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(228, 80, 31, 0.1), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+[data-spot]:hover::before {
+  opacity: 1;
+}
+
+[data-tilt] {
+  transition: transform 0.6s var(--ease);
+  will-change: transform;
+}
+
+/* ---------- textul care se decodează ---------- */
+.scramble {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+/* ---------- firul de progres ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 80;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--ember));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ---------- SFOARA (dark ↔ light) ---------- */
+.cord {
+  --cord-right: 12px;
+  --cord-l: 112px;
+  position: fixed;
+  top: 0;
+  right: var(--cord-right);
+  z-index: 70;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+.cord.is-ready {
+  opacity: 1;
+}
+@media (min-width: 768px) {
+  .cord { --cord-right: 22px; --cord-l: 132px; }
+}
+@media (min-width: 1280px) {
+  .cord { --cord-right: 26px; }
+}
+.cord__svg {
+  position: absolute;
+  left: -160px;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.cord__rope {
+  fill: none;
+  stroke: rgb(var(--c-fg) / 0.5);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.cord__rope--twist {
+  stroke: rgb(var(--c-bg) / 0.75);
+  stroke-width: 1.7;
+  stroke-dasharray: 1.4 3.2;
+}
+.cord__knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 48px;
+  transform: translate(0, var(--cord-l)) translate(-50%, -50%);
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cord__knob:active {
+  cursor: grabbing;
+}
+.cord__bead {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 27px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--ember-soft) 0%, var(--ember) 55%, #A9370F 100%);
+  box-shadow:
+    inset -2px -3px 5px rgba(0, 0, 0, 0.32),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.38),
+    0 8px 18px -6px rgba(228, 80, 31, 0.7);
+  transition: transform 0.35s var(--ease);
+}
+/* inelul de aur care ține nodul de sfoară */
+.cord__bead::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 8px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-soft) 50%, var(--gold));
+}
+.cord__knob:hover .cord__bead {
+  transform: scale(1.14);
+}
+.cord__knob:focus-visible {
+  outline: none;
+}
+.cord__knob:focus-visible .cord__bead {
+  outline: 1px solid var(--ember);
+  outline-offset: 4px;
+}
+.cord__hint {
+  position: absolute;
+  top: var(--cord-l);
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  color: var(--white);
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease);
+  pointer-events: none;
+}
+.cord__hint svg {
+  color: var(--ember);
+}
+.cord__hint.is-on {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media print {
+  .cord, .scroll-progress, .curtain { display: none !important; }
+}
+
+/* ---------- PERDEAUA dintre pagini ---------- */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  animation: curtain-life 1.05s linear forwards;
+}
+.curtain__panel,
+.curtain__ember {
+  position: absolute;
+  inset: -2px 0;
+  will-change: transform;
+}
+.curtain__ember {
+  background: var(--ember);
+  animation: curtain-up 0.85s cubic-bezier(0.76, 0, 0.24, 1) 0.18s both;
+}
+.curtain__panel {
+  display: grid;
+  place-items: center;
+  background: rgb(var(--c-fg));
+  animation: curtain-up 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.08s both;
+  /* marginea de jos se curbează cât urcă, ca o pânză */
+  border-radius: 0 0 50% 50% / 0 0 0 0;
+}
+.curtain__label {
+  font-size: clamp(2.6rem, 9vw, 7rem);
+  color: rgb(var(--c-bg));
+  --em-a: rgb(var(--c-bg));
+  --em-b: #EFB496;
+  --em-c: #E4501F;
+  --ghost: transparent;
+  animation: curtain-label 0.8s var(--ease) both;
+}
+@keyframes curtain-up {
+  0% { transform: translateY(0); border-radius: 0 0 50% 50% / 0 0 0 0; }
+  100% { transform: translateY(-104%); border-radius: 0 0 50% 50% / 0 0 18vh 18vh; }
+}
+@keyframes curtain-label {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+@keyframes curtain-life {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curtain { display: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* ecranele demo-urilor se ridică din culcat, ca un laptop care se deschide */
+    .rise-3d {
+      animation: rise-3d linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+      transform-origin: 50% 100%;
+    }
+    @keyframes rise-3d {
+      from { transform: perspective(1600px) rotateX(24deg) translateY(50px) scale(0.92); opacity: 0.3; }
+      to { transform: none; opacity: 1; }
+    }
+
+    /* foaia de hârtie (Proces) intră îngustă și rotunjită, apoi se întinde */
+    .sheet-in {
+      animation: sheet-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    @keyframes sheet-in {
+      from { clip-path: inset(0 4% round 36px); }
+      to { clip-path: inset(0 0 round 0); }
+    }
+  }
+}
+
+/* ---------- PERETELE CURB (proiecte) ---------- */
+.cg__stage {
+  /* tangenta jumătății de câmp vizual: 25° pe telefon, 35° pe tabletă, 45° pe desktop */
+  --fov: 0.4663;
+  --p: calc(50vw / var(--fov));
+  --R: calc(var(--p) * 1.5);
+  /* lățimea unei plăci: 90% din coarda unei coloane de 36° */
+  --tw: calc(var(--R) * 0.5562);
+  --th: calc(var(--tw) * 0.625);
+
+  position: relative;
+  height: clamp(440px, 74vh, 800px);
+  overflow: hidden;
+  perspective: var(--p);
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  outline: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgb(var(--c-fg) / 0.035), transparent 70%),
+    var(--bg);
+}
+@media (min-width: 640px) {
+  .cg__stage { --fov: 0.7002; }
+}
+@media (min-width: 1024px) {
+  .cg__stage { --fov: 1; }
+}
+.cg__stage.is-dragging {
+  cursor: grabbing;
+}
+.cg__stage:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--ember);
+}
+.cg__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--p)) rotateX(var(--tilt, 0deg)) rotateY(var(--spin, 0deg));
+}
+.cg__col {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--a));
+}
+.cg__tile {
+  position: absolute;
+  left: calc(var(--tw) / -2);
+  top: calc(var(--th) / -2);
+  width: var(--tw);
+  height: var(--th);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  transform: rotateX(var(--b)) translateZ(calc(var(--R) * -1));
+  backface-visibility: hidden;
+  cursor: inherit;
+}
+/* previzualizarea vie: captura paginii se derulează singură prin fereastră */
+.cg__tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(55%) brightness(0.85);
+  transition: filter 0.7s ease;
+  pointer-events: none;
+  will-change: transform;
+  animation: cg-scroll 18s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  animation-delay: calc(var(--d, 0) * -1s);
+}
+/* 3833/1200 înălțime față de fereastra 8:5: cursa e 80,43% din înălțimea pozei */
+@keyframes cg-scroll {
+  0%, 6% { transform: translateY(0); }
+  94%, 100% { transform: translateY(-80.43%); }
+}
+.cg__stage.is-paused .cg__tile img {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cg__tile img { animation: none; }
+}
+.cg__col.is-front .cg__tile img,
+.cg__tile:hover img {
+  filter: none;
+}
+.cg__col.is-front .cg__tile {
+  border-color: rgba(228, 80, 31, 0.55);
+}
+.cg__tag {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease);
+}
+.cg__tile:hover .cg__tag,
+.cg__col.is-front .cg__tile:nth-child(2) .cg__tag {
+  opacity: 1;
+  transform: none;
+}
+.cg__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, transparent 12%, transparent 88%, var(--bg) 100%),
+    linear-gradient(180deg, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%);
+}
+.cg__hud {
+  position: absolute;
+  inset: 1.1rem 4% auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+.cg__caption {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+}
+@media (min-width: 1024px) {
+  .cg__caption { grid-template-columns: 1.4fr 1fr; align-items: end; }
+}
+.cg__now {
+  animation: cg-now 0.7s var(--ease) both;
+}
+@keyframes cg-now {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.cg__index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+}
+.cg__pick {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+.cg__pick:hover,
+.cg__pick.is-active {
+  color: var(--white);
+}
+.cg__pick.is-active span:last-child {
+  text-decoration: underline;
+  text-decoration-color: var(--ember);
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- CIORNELE (subsol) ---------- */
+.toss {
+  position: relative;
+  height: clamp(340px, 40vw, 520px);
+  overflow: hidden;
+  border-block: 1px solid var(--line-soft);
+  background:
+    radial-gradient(ellipse 60% 50% at 40% 100%, rgba(228, 80, 31, 0.07), transparent 70%),
+    var(--bg);
+}
+.toss__word {
+  position: absolute;
+  left: 50%;
+  bottom: 0.2em;
+  margin: 0;
+  padding: 0 0.12em;
+  transform: translateX(-50%);
+  font-size: clamp(5.5rem, 19vw, 15rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.toss__hud {
+  position: absolute;
+  inset: 1.5rem 4% auto;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  pointer-events: none;
+}
+.toss__msg {
+  max-width: 22rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.3;
+  color: var(--white);
+}
+@media (min-width: 640px) {
+  .toss__msg { text-align: right; }
+}
+.toss__bin {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  z-index: 1;
+  width: clamp(104px, 13vw, 170px);
+  height: clamp(100px, 12vw, 150px);
+  color: var(--ember);
+  pointer-events: none;
+}
+.toss__bin svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.toss__binlabel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.toss__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+}
+.toss__canvas.is-over {
+  cursor: grab;
+}
+.toss__canvas.is-grabbing {
+  cursor: grabbing;
+}
+
+/* ---------- STUDIUL DE CAZ: se deschide ca o cortină de jos ---------- */
+.case-in {
+  animation: case-in 0.75s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+@keyframes case-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.case-swap {
+  animation: cg-now 0.7s var(--ease) 0.1s both;
+}
+
+/* ---------- 404: textul se rupe din când în când ---------- */
+.glitch {
+  animation: glitch 4.2s steps(1) infinite;
+}
+.glitch:hover {
+  animation-duration: 0.9s;
+}
+@keyframes glitch {
+  0%, 86%, 100% { clip-path: none; transform: none; text-shadow: none; }
+  87% { clip-path: inset(12% 0 58% 0); transform: translateX(-7px); text-shadow: 4px 0 var(--r404); }
+  89% { clip-path: inset(62% 0 8% 0); transform: translateX(6px); text-shadow: -4px 0 var(--gold); }
+  91% { clip-path: inset(30% 0 36% 0); transform: translateX(-3px); }
+  93% { clip-path: none; transform: translateX(2px); text-shadow: 2px 0 var(--ember); }
+  95% { clip-path: inset(0 0 72% 0); transform: none; }
+}
+
+/* ---------- LOGO pe temă ---------- */
+.logo-light { display: none; }
+:root[data-theme='light'] .logo-dark { display: none; }
+:root[data-theme='light'] .logo-light { display: inline; }

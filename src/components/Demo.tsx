@@ -31,14 +31,14 @@ const DEMOS: DemoItem[] = [
     ),
     ariaTitle: 'FRACTURE',
     description:
-      'Am inventat un parfum și l-am ascuns în spatele unui portret. Sparge sticla, rotește flaconul la 360° și descoperă notele de piper negru, trandafir și ambră.',
+      'Un parfum inventat de noi, ascuns după un portret de sticlă. Spargi geamul, învârți flaconul în mână și dai de note de piper negru, trandafir și ambră.',
     path: '/demo/fracture/',
     tint: '#7c1828',
     duration: '0:15',
     collageAlt: 'FRACTURE — flaconul, portretul cu sticla spartă și cele trei straturi de note olfactive',
     collageW: 1440,
     collageH: 1800,
-    cta: 'Încearcă demo-ul',
+    cta: 'Sparge sticla',
   },
   {
     id: 'rha-01',
@@ -47,14 +47,14 @@ const DEMOS: DemoItem[] = [
     title: 'RHA / 01',
     ariaTitle: 'RHA / 01',
     description:
-      'Un hypercar electric fictiv, construit ca o lume digitală completă: intri printr-un labirint 3D cu beton și reflexii, ieși prin parbriz în showroom, explorezi vederea X-ray și configurezi caroseria.',
+      'O mașină electrică inventată, cu o lume întreagă în jurul ei. Intri printr-un labirint de beton, ieși prin parbriz direct în showroom, te uiți prin caroserie cu raze X și la final îi alegi culoarea.',
     path: '/demo/rha-01/',
     tint: '#8f1320',
     duration: '0:15',
     collageAlt: 'RHA / 01 — labirintul WebGL, galeria exterioară, vederea X-ray și configuratorul de culori',
     collageW: 1440,
     collageH: 1800,
-    cta: 'Încearcă demo-ul',
+    cta: 'Intră în showroom',
   },
 ];
 
@@ -100,7 +100,7 @@ const DemoCard: React.FC<{ item: DemoItem }> = ({ item }) => {
       <article className="reveal grid items-center gap-8 lg:grid-cols-[1.75fr_1fr] lg:gap-[6%]">
         <div className="min-w-0" onMouseLeave={() => setHover(false)}>
           <a
-            className="block"
+            className="rise-3d block"
             href={item.path}
             target="_blank"
             rel="noopener"
@@ -110,7 +110,7 @@ const DemoCard: React.FC<{ item: DemoItem }> = ({ item }) => {
             onFocus={() => setHover(true)}
             onBlur={() => setHover(false)}
           >
-            <div className="frame" style={{ '--shot-tint': item.tint } as React.CSSProperties}>
+            <div className="frame" data-tilt style={{ '--shot-tint': item.tint } as React.CSSProperties}>
               <FrameBar host={SITE.domain + item.path.slice(0, -1)} status="Demo" />
               <video
                 ref={clip}
@@ -155,7 +155,7 @@ const DemoCard: React.FC<{ item: DemoItem }> = ({ item }) => {
           <p className="meta">
             <span className="gilt">{item.index}</span> &nbsp; / &nbsp; {item.category}
           </p>
-          <h3 className="display mt-4 text-[clamp(2.4rem,4.2vw,4.2rem)] text-white">{item.title}</h3>
+          <h3 className="display mt-4 text-[clamp(1.87rem,4.2vw,3.28rem)] text-white">{item.title}</h3>
           <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-muted">{item.description}</p>
           <a href={item.path} target="_blank" rel="noopener" className="btn btn--solid mt-8">
             {item.cta} <ArrowUpRight size={17} />
@@ -166,7 +166,7 @@ const DemoCard: React.FC<{ item: DemoItem }> = ({ item }) => {
       <dialog
         ref={gallery}
         aria-label={`Colaj ${item.ariaTitle}`}
-        className="m-auto max-h-[94dvh] max-w-[94vw] bg-bg p-0 text-white backdrop:bg-black/90"
+        className="force-dark m-auto max-h-[94dvh] max-w-[94vw] bg-bg p-0 text-white backdrop:bg-black/90"
         onClose={() => setShowCollage(false)}
         onClick={(event) => {
           if (event.target === event.currentTarget) gallery.current?.close();
@@ -197,11 +197,19 @@ const DemoCard: React.FC<{ item: DemoItem }> = ({ item }) => {
 export const Demo: React.FC = () => (
   <section id="demo" aria-labelledby="demo-heading" className="scroll-mt-20 border-t border-line-soft py-20 sm:py-24">
     <div className="shell">
-      <div className="reveal mb-9 flex items-baseline justify-between gap-4 border-b border-line-soft pb-5">
-        <h2 className="eyebrow" id="demo-heading">
-          Demo
-        </h2>
-        <span className="meta">Concepte interactive</span>
+      <div className="reveal mb-14 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
+        <div>
+          <span className="eyebrow">Laboratorul creativ</span>
+          <h2 className="display mt-3 text-[clamp(1.72rem,5.4vw,3.12rem)]" id="demo-heading">
+            Rules Are Optional.
+            <br />
+            <em>Quality Isn&apos;t.</em>
+          </h2>
+        </div>
+        <p className="text-[0.95rem] leading-relaxed text-muted">
+          Explorăm limitele tehnologiei web prin efecte cinematice, medii 3D, interacțiuni
+          neconvenționale și tranziții imersive.
+        </p>
       </div>
 
       <div className="space-y-16 lg:space-y-24">

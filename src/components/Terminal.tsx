@@ -175,7 +175,7 @@ export const TerminalModal: React.FC<TerminalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
+      className="force-dark fixed inset-0 z-[90] flex items-center justify-center bg-[rgba(0,0,0,0.85)] p-3 backdrop-blur-md sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

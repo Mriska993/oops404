@@ -4,16 +4,18 @@ import { NAV_LINKS, SITE } from '../data/site';
 import { LEGAL_DOCS } from '../lib/legal';
 import { redeschide } from '../lib/consent';
 import { Logo } from './Logo';
+import { PaperToss } from './fx/PaperToss';
 
 /**
  * Subsolul e același pe toate paginile — de aceea a ieșit din `Contact.tsx`,
  * unde stătea lipit de formular și nu putea fi folosit pe blog sau pe paginile legale.
  */
 export const Footer: React.FC = () => (
-  <footer className="border-t border-line py-20">
-    <div className="shell">
+  <footer className="border-t border-line">
+    <PaperToss />
+    <div className="shell py-20">
       <div className="reveal mb-20">
-        <span className="eyebrow mb-4 block">Mai avem loc pentru un proiect frumos</span>
+        <span className="eyebrow mb-4 block">Avem loc încă pentru un proiect frumos</span>
         <a
           href={`mailto:${SITE.email}`}
           className="display block break-all text-[clamp(1.3rem,3vw,2.4rem)] text-white transition-opacity hover:opacity-70"
@@ -44,7 +46,7 @@ export const Footer: React.FC = () => (
         </nav>
 
         <nav aria-label="Citește">
-          <h2 className="meta mb-4">Citește</h2>
+          <h2 className="meta mb-4">De citit</h2>
           <ul className="space-y-2.5">
             <li>
               <Link to="/blog" className="text-[0.85rem] text-muted transition-colors hover:text-white">

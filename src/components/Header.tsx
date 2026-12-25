@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { NAV_LINKS, SITE } from '../data/site';
 import { Logo } from './Logo';
+import { Scramble } from './fx/Scramble';
 
 export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTerminal }) => {
   const [open, setOpen] = useState(false);
@@ -32,9 +33,10 @@ export const Header: React.FC<{ onOpenTerminal: () => void }> = ({ onOpenTermina
             <Link
               key={l.id}
               to={l.href}
+              aria-label={l.label}
               className="text-[0.95rem] text-muted transition-colors hover:text-white"
             >
-              {l.label}
+              <Scramble text={l.label} />
             </Link>
           ))}
           <button

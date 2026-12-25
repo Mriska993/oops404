@@ -8,28 +8,28 @@ export const Duo: React.FC = () => (
       <div className="reveal mb-12 grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
         <div>
           <span className="eyebrow">Cine suntem</span>
-          <h2 className="display mt-3 text-[clamp(2.2rem,5.4vw,4rem)]">
-            Doi oameni.
+          <h2 className="display mt-3 text-[clamp(1.72rem,5.4vw,3.12rem)]">
+            Different Is
             <br />
-            <em>Zero intermediari.</em>
+            <em>Our Default.</em>
           </h2>
         </div>
         <p className="text-[0.95rem] leading-relaxed text-muted">
-          Nu suntem o agenție cu 40 de angajați și un account manager care traduce greșit ce ai spus.
-          Suntem noi doi, și vorbești cu noi de la primul mesaj până mult după lansare.{' '}
+          Două minți creative, perspective diferite și aceeași obsesie pentru detalii.{' '}
           <span className="text-white">
-            Amândoi scriem cod pe tot stack-ul. Diferă doar unde ne place să petrecem mai mult timp.
+            Îmbinăm designul, tehnologia și experimentarea pentru a transforma ideile ambițioase în
+            produse digitale funcționale.
           </span>
         </p>
       </div>
 
       <div className="grid gap-px border border-line bg-line md:grid-cols-2">
         {TEAM_MEMBERS.map((m, i) => (
-          <article key={m.name} className="reveal bg-bg p-7 sm:p-9" style={{ transitionDelay: `${i * 90}ms` }}>
+          <article key={m.name} className="reveal bg-bg p-7 sm:p-9" data-spot style={{ transitionDelay: `${i * 90}ms` }}>
             <div className="flex items-start justify-between gap-4 border-b border-line-soft pb-6">
               <div>
                 <span className="meta gilt">{m.avatarText}</span>
-                <h3 className="display mt-2 text-[2rem] leading-none">{m.name}</h3>
+                <h3 className="display mt-2 text-[1.6rem] leading-none">{m.name}</h3>
                 <p className="mt-2 text-[0.8rem] font-bold uppercase tracking-wider2 text-muted">
                   {m.role}
                 </p>
@@ -54,11 +54,11 @@ export const Duo: React.FC = () => (
 
       <div className="reveal mt-5 grid gap-px border border-line bg-line sm:grid-cols-3">
         {[
-          { t: 'Vorbim direct', d: 'Ai numerele noastre, iar la telefon răspunde unul dintre noi, nu un robot.' },
-          { t: 'Cod, nu template', d: 'Zero teme cumpărate, zero plugin-uri lipite cu scotch.' },
-          { t: 'Rămânem după', d: 'Lansarea e începutul, așa că suntem aici și la două luni după.' },
+          { t: 'Ne suni, răspundem', d: 'Ai numerele noastre. Nu dai de robot și nici de „apăsați tasta 2”.' },
+          { t: 'Scris de mână', d: 'Nicio temă cumpărată, niciun plugin lipit cu scotch. Știm fiecare linie.' },
+          { t: 'Și după lansare', d: 'Dacă peste două luni ceva nu merge, ne scrii nouă. Tot noi răspundem.' },
         ].map((p) => (
-          <div key={p.t} className="bg-bg p-6">
+          <div key={p.t} className="bg-bg p-6" data-spot>
             <h4 className="display text-[1.25rem] text-white">{p.t}</h4>
             <p className="mt-1.5 text-[0.85rem] leading-relaxed text-muted">{p.d}</p>
           </div>
