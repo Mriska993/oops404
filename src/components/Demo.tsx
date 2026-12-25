@@ -75,16 +75,30 @@ const DEMOS: DemoItem[] = [
     cta: { ro: 'Intră în showroom', en: 'Enter the showroom' },
   },
   {
-    id: 'whiskey',
+    id: 'the-art-of-time',
     index: '03',
-    category: { ro: 'Următorul demo · în lucru', en: 'Next demo · in progress' },
-    title: 'Whiskey',
-    ariaTitle: 'Whiskey',
+    category: { ro: 'Whiskey de colecție · film CGI la scroll', en: 'Collector whiskey · scroll-driven CGI film' },
+    title: (
+      <>
+        The Art <em>of</em> Time
+      </>
+    ),
+    ariaTitle: 'The Art of Time',
     description: {
-      ro: 'Încă lucrăm la el. Un whiskey care curge în timp real, cu fum volumetric care se mișcă odată cu scroll-ul și un moment în care timpul se oprește.',
-      en: 'Still in the works. A whiskey that pours in real time, with volumetric smoke moving as you scroll and a moment where time freezes.',
+      ro: 'O colecție de whiskey inventată, spusă printr-un film pe care îl conduci cu scroll-ul. O picătură cade în întuneric, se sparge într-o coroană, apoi apar pe rând cele cinci sticle. Dai înapoi și timpul curge invers.',
+      en: 'An invented whiskey collection, told through a film you steer with the scroll. A drop falls in the dark, breaks into a crown, then the five decanters appear one by one. Scroll back and time runs in reverse.',
     },
-    effects: ['Fluid Dynamics Pour', 'Scroll Volumetric Smoke', 'Time Freeze'],
+    effects: ['Scroll-Directed CGI Film', 'Reverse Time on Scroll', 'Interactive Light Sweep'],
+    path: '/demo/the-art-of-time/',
+    tint: '#8a4f17',
+    duration: '0:15',
+    collageAlt: {
+      ro: 'The Art of Time — picătura care se sparge, turnarea, cele cinci sticle și colecția din site',
+      en: 'The Art of Time — the breaking drop, the pour, the five decanters and the collection on the site',
+    },
+    collageW: 1440,
+    collageH: 1800,
+    cta: { ro: 'Pornește filmul', en: 'Start the film' },
   },
 ];
 
