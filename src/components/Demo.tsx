@@ -100,6 +100,28 @@ const DEMOS: DemoItem[] = [
     collageH: 1800,
     cta: { ro: 'Pornește filmul', en: 'Start the film' },
   },
+  {
+    id: 'momo',
+    index: '04',
+    category: { ro: 'Studio creativ · personaj 3D interactiv', en: 'Creative studio · interactive 3D character' },
+    title: 'MOMO',
+    ariaTitle: 'MOMO',
+    description: {
+      ro: 'Un studio creativ inventat, cu o gazdă care are nervi. MOMO te urmărește cu privirea, comentează când îl atingi și își pierde răbdarea la fiecare clic. Dacă exagerezi, îți întoarce spatele până îl împaci.',
+      en: 'An invented creative studio with a moody host. MOMO follows you with his eyes, comments when you touch him and loses patience with every click. Push it too far and he turns away until you make peace.',
+    },
+    effects: ['Real-Time 3D Character', 'Mood Engine', 'Cursor-Aware Gaze'],
+    path: '/demo/momo/',
+    tint: '#6b3a6e',
+    duration: '0:15',
+    collageAlt: {
+      ro: 'MOMO — prima pagină, cele patru stări ale personajului, manifestul și lucrările din site',
+      en: 'MOMO — the home page, the character’s four moods, the manifesto and the work section',
+    },
+    collageW: 1440,
+    collageH: 1800,
+    cta: { ro: 'Enervează-l', en: 'Annoy him' },
+  },
 ];
 
 /** Lista de efecte de sub fiecare demo: ce poți primi și tu pe brandul tău. */

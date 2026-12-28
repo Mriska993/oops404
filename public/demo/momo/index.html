@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6d5860" />
+  <link rel="icon" href="data:," />
+  <title>MOMO · MOODFORM — OOPS404</title>
+  <meta name="description" content="MOMO te urmărește cu privirea, răspunde la clicuri și își pierde răbdarea. Un studio creativ fictiv, concept interactiv de OOPS404." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MOMO — site-ul care are nervi" />
+  <meta property="og:description" content="MOMO te urmărește cu privirea, răspunde la clicuri și își pierde răbdarea. Un studio creativ fictiv, concept interactiv de OOPS404." />
+  <meta property="og:image" content="https://oops404.ro/demo/momo/share.jpg" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="./models/vex_rig.glb" as="fetch" crossorigin />
+  <script type="module" crossorigin src="./assets/index-ChqGwzcU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BR4NgOuk.css">
+</head>
+<body class="mood-neutral">
+  <!-- Fixed smooth top navigation -->
+  <header class="site-nav" data-vex-zone="nav">
+    <a href="#acasa" class="nav-brand" data-vex-zone="nav"><svg width="37" height="28" viewBox="0 0 37 28" aria-hidden="true" fill="currentColor"><path d="M1 26V13C1 6 6 1 13 1v25zM14 26V13C14 6 19 1 26 1v25z"/><circle cx="32" cy="21" r="5"/></svg>MOODFORM<sup>™</sup></a>
+
+    <nav class="nav-links" aria-label="Navigare principală">
+      <a href="#manifest" data-vex-zone="nav" data-i18n="navManifest">Manifest</a>
+      <a href="#lucrari" data-vex-zone="nav" data-i18n="navWorks">Lucrări</a>
+      <a href="#servicii" data-vex-zone="nav" data-i18n="navServices">Servicii</a>
+      <a href="#contact" data-vex-zone="nav" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="pill-soft pill-lang" id="btn-lang" data-vex-zone="lang" aria-label="Schimbă limba">EN</button>
+    </div>
+  </header>
+
+  <!-- Custom soft desktop reticle (hidden on touch devices) -->
+  <div id="reticle" class="reticle" aria-hidden="true">
+    <span class="reticle-dot"></span>
+  </div>
+
+  <!-- 3D-anchored elastic sarcastic speech bubble (Hero only) -->
+  <div id="speech-bubble" class="speech-bubble" role="status" aria-live="polite" hidden>
+    <span id="speech-text" class="speech-text"></span>
+    <span class="speech-tail" aria-hidden="true"></span>
+  </div>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- SECTION 01: HERO (MOMO lives ONLY here, on creamy blurred studio bg!) -->
+    <!-- ===================================================================== -->
+    <section id="acasa" class="hero-section" aria-label="MOODFORM Studio Hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+      </div>
+
+      <!-- Real-time 3D Hero Stage -->
+      <div id="stage" class="hero-stage" aria-label="MOMO, gazda interactivă MOODFORM"></div>
+
+      <div class="hero-grid">
+        <aside class="mood-card" data-vex-zone="stats" aria-label="Starea lui MOMO">
+          <button type="button" class="pill-soft" id="btn-peace" data-vex-zone="peace" data-i18n="btnPeace" hidden>Împacă-l</button>
+          <div class="stat-list">
+            <div class="stat-item">
+              <div class="stat-row">
+                <span class="stat-name">Curiosity</span>
+                <span id="val-curiosity" class="stat-val">34%</span>
+              </div>
+              <div class="stat-track"><div id="bar-curiosity" class="stat-fill fill-curiosity"></div></div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-row">
+                <span class="stat-name">Annoyance</span>
+                <span id="val-annoyance" class="stat-val">14%</span>
+              </div>
+              <div class="stat-track"><div id="bar-annoyance" class="stat-fill fill-annoyance"></div></div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-row">
+                <span class="stat-name">Patience</span>
+                <span id="val-patience" class="stat-val">86%</span>
+              </div>
+              <div class="stat-track"><div id="bar-patience" class="stat-fill fill-patience"></div></div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-row">
+                <span class="stat-name">Attitude</span>
+              </div>
+              <div id="badge-attitude" class="attitude-badge">NEIMPRESIONAT</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Studio introduction -->
+        <div class="hero-copy-col">
+          <div id="headline-parallax" class="hero-copy-inner">
+            <span class="eyebrow" data-i18n="heroEyebrow">STUDIO CREATIV INDEPENDENT</span>
+            <h1 id="hero-title" class="hero-title">
+              <span data-i18n="h1a">Design cu</span>
+              <span class="accent-line" data-i18n="h1b">caracter.</span>
+            </h1>
+            <p class="hero-lead" data-i18n="heroLead">Creăm identități vizuale, site-uri și animații pentru branduri care au ceva de spus.</p>
+            <div class="hero-ctas">
+              <a href="#contact" id="btn-start" class="btn-primary" data-vex-zone="cta">
+                <span data-i18n="ctaPrimary">Începe un proiect</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#lucrari" class="btn-ghost" data-vex-zone="nav" data-i18n="ctaSecondary">Vezi lucrările</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Cue -->
+      <a href="#manifest" class="scroll-cue" aria-label="Derulează către Manifest" data-vex-zone="nav">
+        <span data-i18n="scrollCue">DESCOPERĂ STUDIOUL</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02: MANIFEST & STUDIO NUMBERS                                 -->
+    <!-- ===================================================================== -->
+    <section id="manifest" class="section-block section-manifest">
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span>BRAND IDENTITY · DIGITAL FLAGSHIPS · MOTION DIRECTION · PRODUCT SYSTEMS ·&nbsp;</span>
+          <span>BRAND IDENTITY · DIGITAL FLAGSHIPS · MOTION DIRECTION · PRODUCT SYSTEMS ·&nbsp;</span>
+        </div>
+      </div>
+
+      <div class="container reveal-block">
+        <div class="split-intro">
+          <span class="section-kicker" data-i18n="manifestKicker">01 / MANIFEST</span>
+          <h2 class="section-title" data-i18n="manifestTitle">
+            Majoritatea site-urilor arată identic. Noi preferăm să rămânem în memorie.
+          </h2>
+        </div>
+
+        <p class="manifest-text" data-i18n="manifestCopy">
+          Lucrăm cu fondatori și echipe care refuză estetica generică. Îmbinăm strategia de brand, tipografia expresivă și interacțiunile fluide pentru a construi prezențe digitale pe care oamenii chiar vor să le exploreze.
+        </p>
+
+        <div class="metrics-row">
+          <article class="metric-card">
+            <span class="metric-num">48+</span>
+            <span class="metric-label" data-i18n="metric1">Branduri &amp; produse lansate</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-num">11</span>
+            <span class="metric-label" data-i18n="metric2">Premii internaționale de design</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-num">0</span>
+            <span class="metric-label" data-i18n="metric3">Șabloane reciclate</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03: SELECTED WORKS                                            -->
+    <!-- ===================================================================== -->
+    <section id="lucrari" class="section-block section-works">
+      <div class="container">
+        <div class="section-head reveal-block">
+          <div>
+            <span class="section-kicker" data-i18n="worksKicker">02 / LUCRĂRI SELECTATE</span>
+            <h2 class="section-title" data-i18n="worksTitle">Proiecte recente</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrează proiectele">
+            <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filterAll">Toate</button>
+            <button type="button" class="filter-pill" data-filter="brand">Brand</button>
+            <button type="button" class="filter-pill" data-filter="digital">Digital</button>
+            <button type="button" class="filter-pill" data-filter="motion">Motion</button>
+          </div>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card reveal-block" data-cat="digital" data-work-id="kinetix">
+            <div class="work-art art-kinetix">
+              <div class="art-blur-shape"></div>
+              <span class="art-monogram">KX</span>
+              <span class="art-tag">DIGITAL · 2026</span>
+            </div>
+            <div class="work-meta">
+              <h3>Kinetix Acoustics</h3>
+              <p data-i18n="work1Desc">Flagship e-commerce și direcție sonoră pentru difuzoare sculpturale.</p>
+            </div>
+          </article>
+
+          <article class="work-card reveal-block" data-cat="brand" data-work-id="solstice">
+            <div class="work-art art-solstice">
+              <div class="art-blur-shape"></div>
+              <span class="art-monogram">SL</span>
+              <span class="art-tag">BRAND · 2026</span>
+            </div>
+            <div class="work-meta">
+              <h3>Solstice Botanicals</h3>
+              <p data-i18n="work2Desc">Identitate senzorială, ambalaje tactile și ghid fotografic editorial.</p>
+            </div>
+          </article>
+
+          <article class="work-card reveal-block" data-cat="motion" data-work-id="aether">
+            <div class="work-art art-aether">
+              <div class="art-blur-shape"></div>
+              <span class="art-monogram">AE</span>
+              <span class="art-tag">MOTION · 2025</span>
+            </div>
+            <div class="work-meta">
+              <h3>Aether Horology</h3>
+              <p data-i18n="work3Desc">Campanie de lansare și storytelling cinematic pentru ceasuri mecanice.</p>
+            </div>
+          </article>
+
+          <article class="work-card reveal-block" data-cat="digital" data-work-id="velour">
+            <div class="work-art art-velour">
+              <div class="art-blur-shape"></div>
+              <span class="art-monogram">VL</span>
+              <span class="art-tag">DIGITAL · 2025</span>
+            </div>
+            <div class="work-meta">
+              <h3>Velour Press</h3>
+              <p data-i18n="work4Desc">Platformă editorială pentru o editură independentă de artă și fotografie.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 04: CAPABILITIES / SERVICES                                   -->
+    <!-- ===================================================================== -->
+    <section id="servicii" class="section-block section-services">
+      <div class="container reveal-block">
+        <span class="section-kicker" data-i18n="servicesKicker">03 / SERVICII</span>
+        <h2 class="section-title" data-i18n="servicesTitle">Ce livrăm concret</h2>
+
+        <div class="accordion">
+          <div class="acc-item is-open">
+            <button type="button" class="acc-trigger" aria-expanded="true">
+              <span class="acc-num">01</span>
+              <span class="acc-label" data-i18n="svc1Title">Identitate &amp; Direcție Artistică</span>
+              <span class="acc-plus">+</span>
+            </button>
+            <div class="acc-panel">
+              <p data-i18n="svc1Desc">Poziționare, sisteme vizuale, tipografie custom, ghiduri de brand și direcție foto/video construită să dureze.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span class="acc-num">02</span>
+              <span class="acc-label" data-i18n="svc2Title">Experiențe Web Interactive</span>
+              <span class="acc-plus">+</span>
+            </button>
+            <div class="acc-panel">
+              <p data-i18n="svc2Desc">Site-uri de prezentare memorabile, tranziții elastice, microinteracțiuni naturale și performanță rapidă pe mobil.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span class="acc-num">03</span>
+              <span class="acc-label" data-i18n="svc3Title">Motion &amp; Film de Lansare</span>
+              <span class="acc-plus">+</span>
+            </button>
+            <div class="acc-panel">
+              <p data-i18n="svc3Desc">Identitate în mișcare, teaser-e de produs, mascote interactive și secvențe vizuale gândite pentru impact instant.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button type="button" class="acc-trigger" aria-expanded="false">
+              <span class="acc-num">04</span>
+              <span class="acc-label" data-i18n="svc4Title">Sisteme de Design &amp; Produs</span>
+              <span class="acc-plus">+</span>
+            </button>
+            <div class="acc-panel">
+              <p data-i18n="svc4Desc">UI/UX pentru aplicații web și mobile, biblioteci scalabile de componente și prototipuri gata de testat cu utilizatorii.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 05: PROJECT STARTER & FOOTER                                  -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="section-block section-contact">
+      <div class="container reveal-block">
+        <div class="contact-card">
+          <div class="contact-left">
+            <span class="section-kicker" data-i18n="contactKicker">04 / HAI SĂ VORBIM</span>
+            <h2 class="section-title" data-i18n="contactTitle">Ce proiect ai în minte?</h2>
+            <p class="contact-note" data-i18n="contactNote">
+              Răspundem în maxim 24 de ore lucrătoare cu direcții concrete, buget estimativ și calendar realist.
+            </p>
+            <a href="mailto:contact@oops404.ro" class="contact-mail">contact@oops404.ro ↗</a>
+          </div>
+
+          <form id="brief-form" class="contact-form">
+            <div class="form-group">
+              <span class="micro-label" data-i18n="scopeLabel">CE CONSTRUIM?</span>
+              <div class="scope-row">
+                <button type="button" class="scope-chip is-selected" data-scope="brand">Brand Identity</button>
+                <button type="button" class="scope-chip" data-scope="web">Flagship Web</button>
+                <button type="button" class="scope-chip" data-scope="motion">Motion</button>
+                <button type="button" class="scope-chip" data-scope="product">Product UI</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <input type="text" id="input-name" name="name" placeholder="Numele tău / Companie" required />
+              <input type="email" id="input-email" name="email" placeholder="email@companie.ro" required />
+            </div>
+
+            <textarea id="input-msg" name="message" rows="3" placeholder="Spune-ne pe scurt ce vrei să lansezi..."></textarea>
+
+            <button type="submit" class="btn-primary btn-submit" data-i18n="btnSend">Deschide în e-mail ↗</button>
+            <p id="form-feedback" class="form-feedback" hidden></p>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          <span>MOODFORM™ · CONCEPT FICTIV DE OOPS404</span>
+          <span data-i18n="footerLoc">BUCUREȘTI · LONDRA</span>
+          <a href="#acasa" data-i18n="backTop">Înapoi sus ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Case Study Modal -->
+  <div id="work-modal" class="work-modal" aria-hidden="true" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Închide">×</button>
+      <span id="modal-tag" class="section-kicker"></span>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-metrics" class="modal-metrics"></div>
+    </div>
+  </div>
+
+  <!-- Soft Creamy Loader -->
+  <div id="loader" class="loader" aria-label="Se încarcă experiența">
+    <div class="loader-inner">
+      <span class="loader-brand">MOODFORM<sup>™</sup></span>
+      <div class="loader-track"><span class="loader-fill"></span></div>
+    </div>
+  </div>
+
+</body>
+</html>
